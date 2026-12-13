@@ -314,17 +314,10 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
 }
 
 /* ============================================================
-   Contour divider — signature motif
+   Space between page sections (no divider line)
    ============================================================ */
-.contour {
-  width: 100%;
+.section-gap {
   height: 22px;
-  display: block;
-  margin: 0 auto;
-  color: var(--line);
-}
-.contour-section {
-  padding: 0 var(--gutter);
   margin: clamp(48px, 8vw, 96px) 0 clamp(32px, 5vw, 56px);
 }
 
