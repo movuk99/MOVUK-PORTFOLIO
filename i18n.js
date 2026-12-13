@@ -256,12 +256,14 @@
     },
   };
 
+  // The site always opens in English. A chosen language is kept only while
+  // moving between pages in the same visit (sessionStorage), not on the next visit.
   const KEY = 'movuk-lang';
   function saved() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    try { return sessionStorage.getItem(KEY); } catch (e) { return null; }
   }
   function save(lang) {
-    try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode: just don't remember */ }
+    try { sessionStorage.setItem(KEY, lang); } catch (e) { /* private mode: just don't remember */ }
   }
   let lang = T[saved()] ? saved() : 'en';
 
