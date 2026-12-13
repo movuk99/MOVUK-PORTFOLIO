@@ -137,8 +137,8 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
   justify-content: center;
   height: var(--nav-h);
   padding: 0 var(--gutter);
-  background: rgba(247, 246, 242, 0.86);
-  backdrop-filter: blur(8px);
+  background: rgba(247, 246, 242, 0.35); /* almost see-through */
+  backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -485,7 +485,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
 }
 
 /* Works: same side margins as Home, with the whole 16:9 video uncropped; scroll arrow in the bottom band */
-.site-nav--framed { background: #fff; }
+.site-nav--framed { background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(6px); }
 .site-nav--framed .nav-toggle span { background: var(--ink); }
 .works-hero video {
   inset: var(--frame-top) var(--photo-side) var(--frame-bottom);
