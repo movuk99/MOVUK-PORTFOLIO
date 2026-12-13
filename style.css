@@ -86,19 +86,33 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
   pointer-events: none;
 }
 
+/* three columns: the logo sits exactly in the middle of the screen,
+   the two texts line up with the middle of the logo */
 .loader-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: clamp(10px, 2vw, 18px);
-  font-family: var(--font-body);
-  font-size: clamp(15px, 2vw, 19px);
+  gap: clamp(12px, 2.4vw, 24px);
+  width: 100%;
+  padding: 0 var(--gutter);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(14px, 1.9vw, 19px);
+  line-height: 1.25;
   color: var(--ink);
 }
+.loader-row > span:first-child { text-align: right; }
+.loader-row > span:last-child { text-align: left; }
 .loader-mark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  position: relative;
+}
+.loader-mark .loader-dots {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
 }
 .loader-logo {
   height: clamp(46px, 6vw, 68px);
