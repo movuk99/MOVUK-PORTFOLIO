@@ -137,5 +137,5 @@ movuk-portfolio/
 ## Notas de diseño
 
 - Las fotos y videos actuales usan las URLs del CDN de Webflow (`cdn.prod.website-files.com`) — siguen funcionando de forma independiente al sitio de Webflow activo.
-- Tipografías: Space Grotesk (títulos), Inter (texto), IBM Plex Mono (etiquetas/metadata) — vía Google Fonts.
+- Tipografías: Josefin Sans SemiBold (títulos), Inter (texto), IBM Plex Mono (etiquetas/metadata) — vía Google Fonts.
 - El lightbox (click en cualquier foto para verla en grande), el slider del home, el slider de videos, y el menú móvil funcionan sin librerías externas.
