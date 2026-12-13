@@ -97,13 +97,15 @@
   </div>
 </footer>
 
-<script src="main.js?v=10"></script>
+<script src="main.js?v=17"></script>
+<script src="i18n.js?v=17"></script>
 <script>
   const form = document.querySelector('.contact-form');
   const note = document.getElementById('formNote');
+  const t = en => (window.movukT ? window.movukT(en) : en);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    note.textContent = 'Sending…';
+    note.textContent = t('Sending…');
     note.classList.add('is-visible');
     try {
       const res = await fetch(form.action, {
@@ -112,11 +114,11 @@
         headers: { 'Accept': 'application/json' }
       });
       note.textContent = res.ok
-        ? 'Thank you — your message has been sent.'
-        : 'Something went wrong. Please try again.';
+        ? t('Thank you — your message has been sent.')
+        : t('Something went wrong. Please try again.');
       if (res.ok) form.reset();
     } catch {
-      note.textContent = 'Something went wrong. Please try again.';
+      note.textContent = t('Something went wrong. Please try again.');
     }
   });
 </script>

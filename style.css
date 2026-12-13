@@ -1096,3 +1096,68 @@ form.contact-form { display: grid; gap: 22px; }
   .lightbox-arrow.prev { left: 2px; }
   .lightbox-arrow.next { right: 2px; }
 }
+
+/* ============================================================
+   Language tab (nav bar, right side)
+   ============================================================ */
+.lang-switch {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  z-index: 160;
+}
+.lang-current {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px;
+  background: none;
+  border: none;
+  color: var(--coral);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.lang-current svg { width: 9px; height: 6px; transition: transform 0.2s ease; }
+.lang-switch.is-open .lang-current svg { transform: rotate(180deg); }
+.lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 150px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.lang-switch.is-open .lang-menu { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.lang-menu button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 16px;
+  background: none;
+  border: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lang-menu button span { color: var(--stone-light); min-width: 20px; }
+.lang-menu button:hover,
+.lang-menu button[aria-current="true"] { color: var(--coral); }
+@media (max-width: 720px) {
+  /* sits just left of the menu button */
+  .lang-switch { right: calc(var(--gutter) + 42px); }
+  .site-nav--home .lang-switch { right: var(--gutter); }
+}
