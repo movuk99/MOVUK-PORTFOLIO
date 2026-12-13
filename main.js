@@ -192,77 +192,149 @@ function renderFolderGrid(container, folders, lightbox, categoryLabel) {
 // ---- video provider helpers ----
 function videoThumb(v) {
   if (v.thumbnail) return v.thumbnail;
-  if (v.provider === 'youtube') return `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
-  return null; // vimeo / self without an explicit thumbnail -> plain placeholder
+  if (v.provider === 'youtube') return `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
+  return '';
 }
-function videoEmbedHTML(v) {
+function videoPlayerHTML(v) {
   if (v.provider === 'youtube') {
-    return `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    return `<iframe src="https://www.youtube.com/embed/${v.id}?rel=0" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   }
   if (v.provider === 'vimeo') {
-    return `<iframe src="https://player.vimeo.com/video/${v.id}?autoplay=1" title="${v.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    return `<iframe src="https://player.vimeo.com/video/${v.id}?title=0&byline=0&portrait=0" title="${v.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   }
   // self-hosted file in the repo (v.id is the file path, e.g. "videos/clip.mp4")
-  return `<video src="${v.id}" controls autoplay playsinline></video>`;
+  return `<video src="${v.id}" controls playsinline></video>`;
 }
+const videoPageURL = v => `video.html?id=${encodeURIComponent(v.id)}`;
 
-// ---- video slider: paged, with click-to-embed thumbnails ----
-function renderVideoSlider(container, videos) {
-  const perPage = 3;
-  const pages = [];
-  for (let i = 0; i < videos.length; i += perPage) pages.push(videos.slice(i, i + perPage));
+// ---- Works: one film at a time, centered, scrolling sideways ----
+// Each film opens its own page (video.html). Only the title shows here.
+function renderFilmRail(container, videos) {
+  const total = videos.length;
+  if (!total) return;
+  container.innerHTML = `
+    <div class="film-track"></div>
+    <div class="film-progress" aria-hidden="true"><span></span></div>`;
+  const track = container.querySelector('.film-track');
+  const bar = container.querySelector('.film-progress span');
 
-  const clip = document.createElement('div');
-  clip.className = 'video-clip';
-  const pagesWrap = document.createElement('div');
-  pagesWrap.className = 'video-pages';
-
-  pages.forEach(pageVideos => {
-    const page = document.createElement('div');
-    page.className = 'video-page';
-    pageVideos.forEach(v => {
-      const thumb = videoThumb(v);
-      const card = document.createElement('div');
-      card.className = 'video-card';
-      card.innerHTML = `
-        <div class="video-thumb${thumb ? '' : ' no-thumb'}">
-          ${thumb ? `<img src="${thumb}" alt="${v.title}" loading="lazy">` : ''}
-          <button class="play-btn" aria-label="Play ${v.title}">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </button>
-        </div>
-        <div class="video-meta">
-          <h3>${v.title}</h3>
-          <p>${v.description}</p>
-          <span class="video-tag">${v.tag}</span>
-        </div>
-      `;
-      const thumbEl = card.querySelector('.video-thumb');
-      thumbEl.addEventListener('click', () => {
-        thumbEl.innerHTML = videoEmbedHTML(v);
-      });
-      page.appendChild(card);
+  videos.forEach(v => {
+    const a = document.createElement('a');
+    a.className = 'film';
+    a.href = videoPageURL(v);
+    a.innerHTML = `
+      <div class="film-thumb"><img src="${videoThumb(v)}" alt="${v.title}" loading="lazy" draggable="false"></div>
+      <h3>${v.title}</h3>`;
+    const img = a.querySelector('img');
+    img.addEventListener('error', () => {
+      // not every YouTube video has a full-size thumbnail
+      if (v.provider === 'youtube' && !img.dataset.fallback) {
+        img.dataset.fallback = '1';
+        img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+      }
     });
-    pagesWrap.appendChild(page);
+    track.appendChild(a);
   });
 
-  container.appendChild(clip);
-  clip.appendChild(pagesWrap);
+  const cards = [...track.children];
+  bar.style.width = `${100 / total}%`;
+  let current = 0;
 
-  if (pages.length > 1) {
-    const dots = document.createElement('div');
-    dots.className = 'video-dots';
-    pages.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.setAttribute('aria-label', `Page ${i + 1}`);
-      if (i === 0) dot.classList.add('is-active');
-      dot.addEventListener('click', () => {
-        pagesWrap.style.transform = `translateX(-${i * 100}%)`;
-        dots.querySelectorAll('button').forEach((d, idx) => d.classList.toggle('is-active', idx === i));
-      });
-      dots.appendChild(dot);
+  function update() {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
     });
-    container.appendChild(dots);
+    current = best;
+    cards.forEach((c, i) => c.classList.toggle('is-active', i === best));
+    bar.style.left = `${(best / total) * 100}%`;
+  }
+  const go = i => {
+    const c = cards[Math.max(0, Math.min(total - 1, i))];
+    track.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2, behavior: 'smooth' });
+  };
+
+  // a click on a faded neighbour brings it to the centre instead of opening it
+  cards.forEach((c, i) => c.addEventListener('click', e => {
+    if (i !== current) { e.preventDefault(); go(i); }
+  }));
+
+  // mouse: drag sideways to browse (touch and trackpads scroll natively)
+  let down = null, moved = false;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    down = { x: e.clientX, left: track.scrollLeft };
+    moved = false;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - down.x;
+    if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+    if (moved) track.scrollLeft = down.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!down) return;
+    down = null;
+    if (moved) { track.classList.remove('is-dragging'); update(); go(current); }
+  });
+
+  // keyboard: left / right arrows while the rail is in view
+  window.addEventListener('keydown', e => {
+    const r = track.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+  });
+
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+// ---- video.html: the chosen film big, with its description and role ----
+function renderFilmPage(container, videos) {
+  if (!videos.length) return;
+  const id = new URLSearchParams(location.search).get('id');
+  const i = Math.max(0, videos.findIndex(v => v.id === id));
+  const v = videos[i];
+  const prev = videos[(i - 1 + videos.length) % videos.length];
+  const next = videos[(i + 1) % videos.length];
+  // "… Role: …" in videos.json becomes two lines: description, then role
+  const text = v.description || '';
+  const r = text.indexOf('Role:');
+  const desc = r < 0 ? text : text.slice(0, r).trim();
+  const role = r < 0 ? '' : text.slice(r).trim();
+
+  document.title = `${v.title} — MOVUK`;
+  container.innerHTML = `
+    <div class="film-stage">
+      <div class="film-top">
+        <h1>${v.title}</h1>
+        <a class="film-back" href="works.html">← All works</a>
+      </div>
+      <div class="film-player">${videoPlayerHTML(v)}</div>
+      <div class="film-info">
+        ${desc ? `<p>${desc}</p>` : ''}
+        ${role ? `<p class="film-role">${role}</p>` : ''}
+      </div>
+    </div>
+    <nav class="film-nav" aria-label="More films">
+      <a href="${videoPageURL(prev)}"><small>← Previous</small><span>${prev.title}</span></a>
+      <a href="${videoPageURL(next)}"><small>Next →</small><span>${next.title}</span></a>
+    </nav>`;
+
+  // Vimeo films can be 4:3 or wider: size the player to the film's real shape
+  if (v.provider === 'vimeo') {
+    fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${v.id}`)
+      .then(res => res.json())
+      .then(o => {
+        if (o.width && o.height) {
+          container.querySelector('.film-stage').style.setProperty('--ar', (o.width / o.height).toFixed(4));
+        }
+      })
+      .catch(() => {});
   }
 }
 
@@ -480,7 +552,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
   }
 
-  // Works page: photography categories + video slider
+  // Works page: photography categories + films
   const worksPhotos = document.querySelector('[data-works="photography"]');
   const worksVideos = document.querySelector('[data-works="videography"]');
   if (worksPhotos) {
@@ -510,7 +582,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     tasks.push(
       fetch('videos.json')
         .then(r => r.json())
-        .then(videos => renderVideoSlider(worksVideos, videos))
+        .then(videos => renderFilmRail(worksVideos, videos))
+    );
+  }
+
+  // Video page: one film
+  const filmPage = document.querySelector('[data-film]');
+  if (filmPage) {
+    tasks.push(
+      fetch('videos.json')
+        .then(r => r.json())
+        .then(videos => renderFilmPage(filmPage, videos))
     );
   }
 
