@@ -1245,7 +1245,10 @@ form.contact-form { display: grid; gap: 22px; }
   .photo-page .photo-head { padding-block: 9px; }
   .photo-page .photo-item { padding-block: 9px; font-size: 15px; }
   .photo-rows,
-  .photo-rows.is-series { --gap: 10px; }
+  .photo-rows.is-series { --gap: 16px; }
+  /* a white frame around every photo */
+  .photo-view { padding-top: 16px; }
+  .photo-rows { padding: 0 var(--gutter); }
   .photo-row { display: contents; }
   .photo-page .photo { width: 100%; }
   .photo-bar { padding: 0 var(--gutter); }
