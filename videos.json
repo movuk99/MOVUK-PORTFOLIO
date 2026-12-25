@@ -5,7 +5,9 @@
     "title": "Cycle of Joy",
     "description": "An OCMT film on outdoor sport climbing. Role: Director, editor, and sound mixing and recording.",
     "tag": "December 2026",
-    "thumbnail": "video-cycle-of-joy.jpg"
+    "thumbnail": "video-cycle-of-joy.jpg",
+    "uploaded": "2026-12-13",
+    "seconds": 147
   },
   {
     "provider": "vimeo",
@@ -13,69 +15,89 @@
     "title": "TWENTY 1",
     "description": "IE Film Challenge V — Best Cinematography award. Role: Cinematographer, camera operator, and concept development.",
     "tag": "2026",
-    "thumbnail": "video-twenty-1.jpg"
+    "thumbnail": "video-twenty-1.jpg",
+    "uploaded": "2026-11-04",
+    "seconds": 190
   },
   {
     "provider": "youtube",
     "id": "tXKMhwAEq1M",
     "title": "Un vaso de Lala® al día",
     "description": "Commercial for LALA México. Role: Editor.",
-    "tag": "August 2026"
+    "tag": "August 2026",
+    "uploaded": "2026-08-17",
+    "seconds": 61
   },
   {
     "provider": "youtube",
     "id": "Fv6ANSuBU-s",
     "title": "HEADACHE",
     "description": "Show Don't Tell — VST. Interpreted by Gaetano Maria Cavalleri and Carolina Ferreira.",
-    "tag": "October 2025"
+    "tag": "October 2025",
+    "uploaded": "2025-10-22",
+    "seconds": 244
   },
   {
     "provider": "youtube",
     "id": "KMABdlMsL7Q",
     "title": "Maria Jesús",
     "description": "Asociación Protectora de Animales de Segovia. Video production, micro-documentary.",
-    "tag": "May 2025"
+    "tag": "May 2025",
+    "uploaded": "2025-12-16",
+    "seconds": 302
   },
   {
     "provider": "youtube",
     "id": "470c-Q2_h5Y",
     "title": "Sincerely, Fio",
     "description": "VST final project. Interpreted by Lucía Piedereit and Matías Marcin.",
-    "tag": "December 2025"
+    "tag": "December 2025",
+    "uploaded": "2025-12-08",
+    "seconds": 472
   },
   {
     "provider": "youtube",
     "id": "iyvsOsqbHZA",
     "title": "Yosemite — Desde el Recuerdo",
     "description": "Personal project.",
-    "tag": "July 2025"
+    "tag": "July 2025",
+    "uploaded": "2025-12-17",
+    "seconds": 102
   },
   {
     "provider": "youtube",
     "id": "9oK3HrJmT90",
     "title": "Camino Portugués",
     "description": "IE Outdoors Club end-of-year trip.",
-    "tag": "June 2025"
+    "tag": "June 2025",
+    "uploaded": "2025-12-17",
+    "seconds": 224
   },
   {
     "provider": "youtube",
     "id": "7U142NO6C94",
     "title": "Toubkal",
     "description": "Aftermovie for OCMT expedition to Mount Toubkal.",
-    "tag": "February 2026"
+    "tag": "February 2026",
+    "uploaded": "2026-08-07",
+    "seconds": 61
   },
   {
     "provider": "youtube",
     "id": "G9vrcyd6ZvY",
     "title": "Overnight IE Outdoors Club",
     "description": "Sierra de Gredos Overnight Hike recap.",
-    "tag": "October 2025"
+    "tag": "October 2025",
+    "uploaded": "2026-08-07",
+    "seconds": 106
   },
   {
     "provider": "youtube",
     "id": "QGnfSfD4Zpk",
     "title": "Entre el Mar y Siddharta",
     "description": "South East Asia audio-visual collage.",
-    "tag": "June 2026"
+    "tag": "June 2026",
+    "uploaded": "2026-08-07",
+    "seconds": 95
   }
 ]
