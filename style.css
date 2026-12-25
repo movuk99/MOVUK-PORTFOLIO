@@ -488,11 +488,19 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
 .hero-slider .slider-dots button { background: rgba(21, 23, 26, 0.25); }
 .hero-slider .slider-dots button.is-active { background: var(--ink); }
 
-/* Home on phones: side margins around the uncropped photo, swipe instead of arrows */
+/* Home on phones: side margins around the uncropped photo, with the two arrows in them (swiping works too) */
 @media (max-width: 720px) {
   .hero-slider .slide { inset: 110px 28px; }
   @supports (height: 100svh) { .hero-links { --h: 100svh; } }
-  .hero-slider .slider-arrow { display: none; }
+  .hero-slider .slider-arrow {
+    top: 50%;
+    width: 44px; /* easy to tap; the arrow itself stays in the white margin */
+    padding: 0 5px;
+    color: var(--ink);
+  }
+  .hero-slider .slider-arrow.prev { left: 0; justify-content: flex-start; }
+  .hero-slider .slider-arrow.next { right: 0; justify-content: flex-end; }
+  .slider-arrow svg { width: 18px; height: 18px; stroke-width: 1.7; filter: none; }
   .hero-slider .slider-dots { bottom: clamp(20px, 4vw, 36px); }
 }
 
@@ -1241,6 +1249,27 @@ form.contact-form { display: grid; gap: 22px; }
   .photo-row { display: contents; }
   .photo-page .photo { width: 100%; }
   .photo-bar { padding: 0 var(--gutter); }
+}
+/* phones and touch screens have no cursor to show the way: two small arrows beside the open photo */
+@media (max-width: 560px), (hover: none) {
+  .photo-stage { padding: 0 28px; }
+  .photo-stage button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 7px;
+    height: 7px;
+    border: solid var(--ink);
+    border-width: 0 0 1.3px 1.3px;
+    opacity: 0.75;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .photo-stage button + button::before {
+    left: auto;
+    right: 12px;
+    transform: translateY(-50%) rotate(225deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .photo img.is-in { animation: none; }
