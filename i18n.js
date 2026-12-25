@@ -224,7 +224,7 @@
       'Thailand': 'Thaïlande',
       'Tangier': 'Tanger',
       'About': 'À propos',
-      'Behind the work: Matías Marcín.': 'Derrière le travail : Matías Marcín.',
+      'Behind the work: Matías Marcín.': 'Derrière le travail : Matías Marcín.',
       "Born in 2005 and raised in the chaotic but beautiful Mexico City, I left everything behind at 19 and moved to Spain to study Communications and Digital Media at IE University in Madrid on a scholarship. I'm also having the opportunity to live and study in Rio de Janeiro, at ESPM University.":
         "J'ai vu le jour en 2005 et j'ai grandi dans la chaotique mais magnifique ville de Mexico. À 19 ans, j'ai tout quitté pour m'installer en Espagne et étudier la Communication et les Médias numériques à l'IE University de Madrid, grâce à une bourse. J'ai aussi la chance de vivre et d'étudier à Rio de Janeiro, à l'université ESPM.",
       "My creative work began when I moved to Europe. Through videography and photography, I focus on outdoor sports, nature, culture, and the human experience, always driven by curiosity and storytelling.":
@@ -234,7 +234,7 @@
       "Being president of my university's Outdoors Club for 3 years gave me a passion for growing communities, organizing events, and, most importantly, giving life to movements that help people enrich their lives.":
         "Trois ans à la présidence de l'Outdoors Club de mon université m'ont donné la passion de faire grandir des communautés, d'organiser des événements et, surtout, de donner vie à des mouvements qui aident les gens à enrichir leur vie.",
       "OCMT is my most significant project today: an international community that helps people enter the world of mountaineering, and a creative hub for mountain sports content.":
-        "OCMT est aujourd'hui mon projet le plus important : une communauté internationale qui aide les gens à entrer dans le monde de l'alpinisme et un espace créatif pour les contenus de sports de montagne.",
+        "OCMT est aujourd'hui mon projet le plus important : une communauté internationale qui aide les gens à entrer dans le monde de l'alpinisme et un espace créatif pour les contenus de sports de montagne.",
       "I'm now looking to build a full-time career in the audiovisual sector, and I'm open to collaborating with any brand that shares my vision.":
         "Je cherche maintenant à construire une carrière à plein temps dans le secteur audiovisuel, et toute collaboration avec une marque qui partage ma vision est la bienvenue.",
       "Places I've worked at.": "Lieux où j'ai travaillé.",
