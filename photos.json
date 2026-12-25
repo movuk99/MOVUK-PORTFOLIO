@@ -109,6 +109,10 @@
       "outdoor-toubkal-portada.jpg"
     ],
     [
+      "outdoor-ie-surf-club-galicia-04.jpg",
+      "outdoor-ie-surf-club-galicia-portada.jpg"
+    ],
+    [
       "outdoor-kilimanjaro-analog-03.jpg",
       "outdoor-yosemite-02.jpg",
       "travel-philippines-portada.jpg"
@@ -194,6 +198,89 @@
               "alt": "Photo from Gredos",
               "w": 2200,
               "h": 1466
+            }
+          ]
+        },
+        {
+          "title": "IE Surf Club Galicia",
+          "photos": [
+            {
+              "src": "outdoor-ie-surf-club-galicia-portada.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-01.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1474
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-02.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-03.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1479
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-04.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-05.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-06.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-07.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-08.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1364
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-09.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-10.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-11.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 1467,
+              "h": 2200
+            },
+            {
+              "src": "outdoor-ie-surf-club-galicia-12.jpg",
+              "alt": "Photo from IE Surf Club Galicia",
+              "w": 1467,
+              "h": 2200
             }
           ]
         },
