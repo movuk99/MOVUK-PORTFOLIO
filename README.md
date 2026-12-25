@@ -37,27 +37,14 @@ Sube la foto a la raíz del repo, agrega la entrada al arreglo, guarda. El mosai
 
 ## Agregar fotos nuevas
 
-No hace falta tocar HTML. Todo el contenido de las galerías vive en `photos.json`.
+No hace falta tocar HTML. Todo el contenido de las galerías vive en `photos.json`: cada categoría tiene series (`folders`), y cada serie su lista de fotos.
 
-Cada categoría en Works tiene exactamente **9 casillas** (grid 3×3). Cada casilla puede tener una foto, varias fotos (se vuelve un mini-slideshow con flechas), o ninguna (queda vacía, marcada con un `+` sutil).
-
-1. Sube tu imagen nueva a la raíz del repo (o usa un servicio externo gratis como imgbb.com y pega esa URL — así el repo no se llena de archivos pesados).
-2. Abre `photos.json` (botón de lápiz para editar directo en github.com).
-3. Busca la categoría (`Outdoors Photography`, `Film Photography`, `Culture and Travel`, `Others`) y encuentra una casilla vacía: `{ "photos": [] }`.
-4. Agrega tu foto dentro de ese arreglo:
+1. Sube la foto a la raíz del repo, más una versión ligera (máx. 1200 px) con el mismo nombre y `small-` delante. La ligera se ve en la cuadrícula; la grande, al abrir la foto.
+2. En `photos.json`, agrégala a su serie con su ancho y alto en píxeles (`w`, `h`), para que se muestre sin recortes:
    ```json
-   { "photos": [ { "src": "foto-nueva.jpg", "alt": "Descripción corta de la foto" } ] }
+   { "src": "foto-nueva.jpg", "alt": "Descripción corta de la foto", "w": 2200, "h": 1467 }
    ```
-   Para que esa misma casilla sea un mini-slideshow, agrega más de una foto al arreglo:
-   ```json
-   { "photos": [
-       { "src": "foto-1.jpg", "alt": "Descripción 1" },
-       { "src": "foto-2.jpg", "alt": "Descripción 2" }
-   ] }
-   ```
-5. Guarda ("Commit changes"). Listo, se actualiza solo.
-
-> Si quieres agregar una categoría nueva, copia la estructura completa de una existente (nombre + 9 casillas) dentro del arreglo `categories`.
+3. Para que también salga en Overview, agrega el nombre del archivo a una de las filas de `overview`.
 
 Para agregar un video nuevo, edita `videos.json`. El slider agrupa automáticamente de a 3 por página. Cada video soporta tres orígenes:
 
@@ -119,16 +106,19 @@ Con el plan gratis tienes 50 envíos al mes, más que suficiente para un portafo
 ```
 movuk-portfolio/
 ├── index.html        → Home (slider a pantalla completa)
-├── works.html         → Videografía (slider) + fotografía (grid 3x3)
+├── photography.html   → Works / Photography (índice + fotos)
+├── videos.html        → Works / Video (video de entrada + lista de videos)
+├── video.html         → Un video con su descripción
+├── works.html         → Redirige a photography.html (enlaces antiguos)
 ├── about.html          → Bio + mosaico de lugares + posiciones actuales
 ├── contact.html          → Formulario de contacto
 ├── style.css               → Todos los estilos
-├── main.js                  → Nav, sliders, galerías, mosaico, lightbox
+├── main.js                  → Nav, sliders, fotos, videos, mosaico
 ├── photos.json                → Contenido de Works (editable)
 ├── videos.json                  → Lista de videos (editable)
 ├── places.json                    → Mosaico "Places I've worked at" (editable)
 ├── logo.png                        → Logo MOVUK usado en nav y footer
-├── works-hero.mp4                    → Video de fondo en loop en Works
+├── works-hero.mp4                    → Video de entrada de la página Video
 ├── works-hero-poster.jpg               → Imagen de portada mientras carga el video
 ├── about-portrait-02.jpg             → Foto principal de About
 └── place-*.jpg                        → Fotos del mosaico de lugares
@@ -138,4 +128,4 @@ movuk-portfolio/
 
 - Las fotos y videos actuales usan las URLs del CDN de Webflow (`cdn.prod.website-files.com`) — siguen funcionando de forma independiente al sitio de Webflow activo.
 - Tipografías: Josefin Sans SemiBold (títulos), Inter (texto), IBM Plex Mono (etiquetas/metadata) — vía Google Fonts.
-- El lightbox (click en cualquier foto para verla en grande), el slider del home, el slider de videos, y el menú móvil funcionan sin librerías externas.
+- La página de fotos (click en cualquier foto para verla en grande), el slider del home, el slider de videos, y el menú móvil funcionan sin librerías externas.
