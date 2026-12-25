@@ -906,6 +906,7 @@ form.contact-form { display: grid; gap: 22px; }
   border-top: 1px solid var(--line);
   padding: clamp(48px, 7vw, 88px) var(--gutter) 56px;
 }
+.footer-logo { grid-area: 1 / 1; }
 .footer-logo img {
   width: clamp(64px, 6vw, 100px);
   height: auto;
@@ -938,14 +939,18 @@ form.contact-form { display: grid; gap: 22px; }
 }
 .footer-icons img { width: 22px; height: 22px; }
 .footer-legal {
-  grid-column: 1 / -1;
-  margin: 0;
+  /* under the logo, level with the last line of the columns */
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0 0 14px;
   color: var(--stone);
   font-size: 13px;
 }
 
 @media (max-width: 720px) {
   .site-footer { grid-template-columns: 1fr; gap: 36px; }
+  .footer-logo, .footer-legal { grid-area: auto; }
+  .footer-legal { margin: 0; }
 }
 
 /* ============================================================
