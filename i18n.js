@@ -288,7 +288,10 @@
   function save(lang) {
     try { sessionStorage.setItem(KEY, lang); } catch (e) { /* private mode: just don't remember */ }
   }
-  let lang = T[saved()] ? saved() : 'en';
+  // The Spanish pages (es.html, es-*.html) open in Spanish, unless another language was chosen.
+  const pageLang = T[document.documentElement.lang] ? document.documentElement.lang : 'en';
+  if (pageLang !== 'en' && !saved()) save(pageLang);
+  let lang = saved() === 'en' || T[saved()] ? saved() : pageLang;
 
   // translate one English text; "… Role: …" descriptions are translated in two parts
   function tr(en) {

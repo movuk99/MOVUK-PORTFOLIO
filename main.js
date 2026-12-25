@@ -70,6 +70,9 @@ function initLinkMotion() {
   });
 }
 
+// the description of a photo in the language of the page ("alt_es" in photos.json is the Spanish one)
+const altOf = p => (document.documentElement.lang === 'es' && p.alt_es) || p.alt || p.series || '';
+
 // ---- Photography: an index on the left, uncropped rows of photos on the right ----
 // photos.json: "overview" lists the Overview rows by file name; every series is a folder.
 // The rows use the light "small-" version of each photo; opening one loads the full file.
@@ -136,7 +139,7 @@ function renderPhotoIndex(page, data) {
       '<div class="photo-row">' + row.map(p => {
         const i = n++;
         return `<button type="button" class="photo" style="--ar:${p.ar.toFixed(4)}" data-i="${i}">
-          <img src="${row.length > 1 ? 'small-' : ''}${p.src}" alt="${p.alt || p.series}" loading="${i < 6 ? 'eager' : 'lazy'}"></button>`;
+          <img src="${row.length > 1 ? 'small-' : ''}${p.src}" alt="${altOf(p)}" loading="${i < 6 ? 'eager' : 'lazy'}"></button>`;
       }).join('') + '</div>').join('') + '</div>';
     jump(y || 0);
   }
@@ -148,7 +151,7 @@ function renderPhotoIndex(page, data) {
     const p = all[open];
     view.innerHTML = `
       <div class="photo-stage">
-        <img src="${p.src}" alt="${p.alt || p.series}" style="--ar:${p.ar.toFixed(4)};background-image:url('small-${p.src}')">
+        <img src="${p.src}" alt="${altOf(p)}" style="--ar:${p.ar.toFixed(4)};background-image:url('small-${p.src}')">
         <button type="button" data-step="-1" aria-label="Previous photo"></button>
         <button type="button" data-step="1" aria-label="Next photo"></button>
       </div>
@@ -358,7 +361,7 @@ function initSlider(container, photos) {
   photos.forEach((p, i) => {
     const slide = document.createElement('div');
     slide.className = 'slide' + (i === 0 ? ' is-active' : '');
-    slide.innerHTML = `<img src="${p.src}" alt="${p.alt || ''}" loading="${i === 0 ? 'eager' : 'lazy'}">`;
+    slide.innerHTML = `<img src="${p.src}" alt="${altOf(p)}" loading="${i === 0 ? 'eager' : 'lazy'}">`;
     slidesWrap.appendChild(slide);
   });
   container.appendChild(slidesWrap);
@@ -442,6 +445,7 @@ function onSwipe(el, next, prev) {
 // ---- places strip: horizontal, infinitely-looping (native 2-finger / touch scroll) ----
 function renderPlaces(container, places) {
   if (!places.length) return;
+  container.innerHTML = ''; // the plain list in the HTML is only for readers without JavaScript
   places = shuffle(places.slice()); // new random order each page visit
   const SET_COUNT = 6; // enough repeats that the wrap point is never visible on any screen width
   const startSet = Math.floor(SET_COUNT / 2);

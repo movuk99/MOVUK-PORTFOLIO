@@ -88,6 +88,16 @@ El `id` es lo que aparece después de `v=` en la URL del video.
 ```
 Sube el `.mp4` (y opcionalmente una imagen de portada) a la raíz del repo junto con los demás archivos, y usa esos nombres de archivo en `id` y `thumbnail`.
 
+## Buscadores e IAs
+
+Los buscadores y asistentes como ChatGPT, Claude o Gemini leen una versión en texto del contenido. Después de cambiar `photos.json`, `videos.json`, `places.json`, un texto de las páginas o una traducción, corre:
+
+```bash
+python3 seo.py
+```
+
+Actualiza títulos, datos estructurados, listas de texto, las páginas en español (`es.html` y `es-*.html`), `sitemap.xml`, `robots.txt` y `llms.txt`. No edites a mano las páginas `es`. Si no lo corres, el sitio funciona igual, pero los buscadores leen la versión anterior. En `photos.json`, `alt` es la descripción en inglés y `alt_es` en español.
+
 ## Formulario de contacto
 
 Ya está conectado a tu formulario de Formspree (`mzdnbqbw`). Lo único que falta de tu lado:
