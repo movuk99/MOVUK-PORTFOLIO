@@ -3,8 +3,8 @@
    Design tokens
    ============================================================ */
 :root {
-  --paper: #F7F6F2;
-  --paper-alt: #EDEBE4;
+  --paper: #FFFFFF;     /* the one background, on every page */
+  --paper-alt: #F2F2F2; /* behind photos while they load */
   --ink: #15171A;
   --stone: #6E7068;
   --stone-light: #9A9C93;
@@ -151,7 +151,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
   justify-content: center;
   height: var(--nav-h);
   padding: 0 var(--gutter);
-  background: rgba(247, 246, 242, 0.35); /* almost see-through */
+  background: rgba(255, 255, 255, 0.35); /* almost see-through */
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
 }
