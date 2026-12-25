@@ -178,6 +178,9 @@ function renderPhotoIndex(page, data) {
     else if (b.dataset.step) photo(open + +b.dataset.step);
     else grid(now, back);
   });
+  onSwipe(view,
+    () => { if (open >= 0) photo(open + 1); },
+    () => { if (open >= 0) photo(open - 1); });
   document.addEventListener('keydown', e => {
     if (open < 0) return;
     if (e.key === 'ArrowRight') photo(open + 1);
@@ -407,21 +410,28 @@ function initSlider(container, photos) {
     if (e.key === 'ArrowRight') next();
   });
 
-  // phones: swipe left/right instead of the (hidden) arrows
-  let touchX = null, touchY = null;
-  container.addEventListener('touchstart', (e) => {
-    touchX = e.touches[0].clientX;
-    touchY = e.touches[0].clientY;
-  }, { passive: true });
-  container.addEventListener('touchend', (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    const dy = e.changedTouches[0].clientY - touchY;
-    touchX = touchY = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
-  }, { passive: true });
+  // phones: swipe left/right too
+  onSwipe(container, next, prev);
 
   resetTimer(AUTO_MS);
+}
+
+// ---- touch screens: swipe left for the next photo, right for the previous one ----
+function onSwipe(el, next, prev) {
+  let x = null, y = null;
+  el.addEventListener('touchstart', (e) => {
+    // two fingers, or a page already zoomed in, means zooming: leave it alone
+    const zoom = e.touches.length > 1 || (window.visualViewport && window.visualViewport.scale > 1.05);
+    x = zoom ? null : e.touches[0].clientX;
+    y = zoom ? null : e.touches[0].clientY;
+  }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (x === null) return;
+    const dx = e.changedTouches[0].clientX - x;
+    const dy = e.changedTouches[0].clientY - y;
+    x = y = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
+  }, { passive: true });
 }
 
 // ---- render the "Places I've worked at" hover mosaic ----
