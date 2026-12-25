@@ -93,7 +93,9 @@ function renderPhotoIndex(page, data) {
         p.ar = p.w && p.h ? p.w / p.h : 1.5;
         bySrc[p.src] = p;
       });
-      views[f.title] = seriesRows(f.photos);
+      // "rows" in photos.json sets how many photos go in each row of a series
+      let at = 0;
+      views[f.title] = f.rows ? f.rows.map(n => f.photos.slice(at, at += n)) : seriesRows(f.photos);
       all.push(...views[f.title]);
     });
     views[cat.name] = all;
@@ -134,7 +136,7 @@ function renderPhotoIndex(page, data) {
       '<div class="photo-row">' + row.map(p => {
         const i = n++;
         return `<button type="button" class="photo" style="--ar:${p.ar.toFixed(4)}" data-i="${i}">
-          <img src="small-${p.src}" alt="${p.alt || p.series}" loading="${i < 6 ? 'eager' : 'lazy'}"></button>`;
+          <img src="${row.length > 1 ? 'small-' : ''}${p.src}" alt="${p.alt || p.series}" loading="${i < 6 ? 'eager' : 'lazy'}"></button>`;
       }).join('') + '</div>').join('') + '</div>';
     jump(y || 0);
   }
