@@ -13,6 +13,38 @@ function initNav() {
   });
 }
 
+// ---- Works: a small menu with Photography and Video ----
+// The cursor opens it (CSS). On touch screens, in the phone menu and on the
+// phone Home, a tap on Works opens it instead of leaving the page.
+function initWorksMenu() {
+  const phone = window.matchMedia('(max-width: 720px)');
+  document.querySelectorAll('.nav-works, .hero-links').forEach(box => {
+    const link = box.querySelector('a[aria-haspopup]');
+    if (!link) return;
+    const set = open => {
+      box.classList.toggle('is-open', open);
+      link.setAttribute('aria-expanded', open);
+    };
+    let touch = false;
+    link.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
+    link.addEventListener('click', e => {
+      if (touch || phone.matches) {
+        e.preventDefault();
+        e.stopImmediatePropagation(); // no page change
+        set(!box.classList.contains('is-open'));
+      } else if (link.pathname === location.pathname) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      touch = false;
+    });
+    document.addEventListener('click', e => { if (!box.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    window.addEventListener('pageshow', () => set(false));
+  });
+}
+
 // ---- page links: let the grow + underline motion play before leaving ----
 function initLinkMotion() {
   const PRESS_MS = 280; // a touch longer than the 0.25s CSS transition
@@ -37,156 +69,126 @@ function initLinkMotion() {
   });
 }
 
-// ---- lightbox (supports a single image OR a folder slideshow) ----
-function buildLightbox() {
-  const el = document.createElement('div');
-  el.className = 'lightbox';
-  el.innerHTML = `
-    <button class="lightbox-close" aria-label="Close">✕</button>
-    <div class="lightbox-frame">
-      <button class="lightbox-arrow prev" aria-label="Previous photo" style="display:none">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <span class="lightbox-analog" style="display:none">Analog picture</span>
-      <img src="" alt="">
-      <button class="lightbox-arrow next" aria-label="Next photo" style="display:none">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-    <figcaption></figcaption>
-    <div class="lightbox-dots"></div>
-  `;
-  document.body.appendChild(el);
+// ---- Photography: an index on the left, uncropped rows of photos on the right ----
+// photos.json: "overview" lists the Overview rows by file name; every series is a folder.
+// The rows use the light "small-" version of each photo; opening one loads the full file.
+function renderPhotoIndex(page, data) {
+  const index = page.querySelector('.photo-index');
+  const summary = index.querySelector('summary');
+  const list = index.querySelector('.photo-list');
+  const view = page.querySelector('.photo-view');
+  const phone = window.matchMedia('(max-width: 560px)');
 
-  const img = el.querySelector('img');
-  const caption = el.querySelector('figcaption');
-  const closeBtn = el.querySelector('.lightbox-close');
-  const prevBtn = el.querySelector('.lightbox-arrow.prev');
-  const nextBtn = el.querySelector('.lightbox-arrow.next');
-  const analogTag = el.querySelector('.lightbox-analog');
-  const dotsEl = el.querySelector('.lightbox-dots');
-
-  let photos = [];
-  let idx = 0;
-  let label = '';
-
-  function render() {
-    const p = photos[idx];
-    img.src = p.src;
-    img.alt = p.alt || '';
-    caption.textContent = label ? `${label} — ${p.alt || ''}` : (p.alt || '');
-    analogTag.style.display = p.analog ? '' : 'none';
-    dotsEl.querySelectorAll('span').forEach((d, di) => d.classList.toggle('is-active', di === idx));
-  }
-  function show(i) {
-    idx = (i + photos.length) % photos.length;
-    render();
-  }
-
-  // open(photosArray, startIndex, label)
-  function open(photosArray, startIndex, categoryLabel) {
-    photos = photosArray;
-    idx = startIndex || 0;
-    label = categoryLabel || '';
-
-    const multi = photos.length > 1;
-    prevBtn.style.display = multi ? '' : 'none';
-    nextBtn.style.display = multi ? '' : 'none';
-    dotsEl.style.display = multi ? '' : 'none';
-    dotsEl.innerHTML = '';
-    if (multi) {
-      photos.forEach(() => dotsEl.appendChild(document.createElement('span')));
-    }
-
-    render();
-    el.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-  function close() {
-    el.classList.remove('is-open');
-    document.body.style.overflow = '';
-  }
-
-  closeBtn.addEventListener('click', close);
-  prevBtn.addEventListener('click', () => show(idx - 1));
-  nextBtn.addEventListener('click', () => show(idx + 1));
-  el.addEventListener('click', (e) => { if (e.target === el) close(); });
-  document.addEventListener('keydown', (e) => {
-    if (!el.classList.contains('is-open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(idx - 1);
-    if (e.key === 'ArrowRight') show(idx + 1);
-  });
-
-  return { open };
-}
-
-// ---- render a grid of folders (one grid-cell per folder = one mini-gallery) ----
-// folder: { title, photos: [{src, alt, analog}, ...] }  -- photos[0] is the cover/portada
-// OR a link-out cell: { title, link: "https://...", photos: [{src, alt}] } -- opens the link instead of the lightbox
-function renderFolderGrid(container, folders, lightbox, categoryLabel) {
-  folders.forEach(folder => {
-    if (folder.link) {
-      const cell = document.createElement('a');
-      cell.className = 'grid-cell grid-cell-link';
-      cell.href = folder.link;
-      cell.target = '_blank';
-      cell.rel = 'noopener';
-
-      const imgEl = document.createElement('img');
-      imgEl.src = folder.photos[0].src;
-      imgEl.alt = folder.photos[0].alt || folder.title || '';
-      imgEl.loading = 'lazy';
-      cell.appendChild(imgEl);
-
-      const titleEl = document.createElement('span');
-      titleEl.className = 'cell-title';
-      titleEl.textContent = folder.title || '';
-      cell.appendChild(titleEl);
-
-      const iconEl = document.createElement('span');
-      iconEl.className = 'cell-link-icon';
-      iconEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>';
-      cell.appendChild(iconEl);
-
-      container.appendChild(cell);
-      return;
-    }
-
-    const cell = document.createElement('div');
-    cell.className = 'grid-cell';
-
-    if (!folder.photos || folder.photos.length === 0) {
-      cell.classList.add('is-empty');
-      container.appendChild(cell);
-      return;
-    }
-
-    const cover = folder.photos[0];
-    const imgEl = document.createElement('img');
-    imgEl.src = cover.src;
-    imgEl.alt = cover.alt || folder.title || '';
-    imgEl.loading = 'lazy';
-    cell.appendChild(imgEl);
-
-    const titleEl = document.createElement('span');
-    titleEl.className = 'cell-title';
-    titleEl.textContent = folder.title || '';
-    cell.appendChild(titleEl);
-
-    if (folder.photos.length > 1) {
-      const countEl = document.createElement('span');
-      countEl.className = 'cell-count';
-      countEl.textContent = String(folder.photos.length).padStart(2, '0');
-      cell.appendChild(countEl);
-    }
-
-    cell.addEventListener('click', () => {
-      lightbox.open(folder.photos, 0, categoryLabel ? `${categoryLabel} — ${folder.title}` : folder.title);
+  const bySrc = {};
+  const views = { Overview: [] };
+  data.categories.forEach(cat => {
+    const all = [];
+    cat.folders.forEach(f => {
+      if (f.link) return;
+      f.photos.forEach(p => {
+        p.series = f.title;
+        p.ar = p.w && p.h ? p.w / p.h : 1.5;
+        bySrc[p.src] = p;
+      });
+      views[f.title] = seriesRows(f.photos);
+      all.push(...views[f.title]);
     });
-
-    container.appendChild(cell);
+    views[cat.name] = all;
   });
+  views.Overview = data.overview.map(row => row.map(src => bySrc[src]).filter(Boolean)).filter(row => row.length);
+
+  // rows of three photos with the same shape, tall rows mixed between wide ones
+  function seriesRows(photos) {
+    const wide = photos.filter(p => p.ar >= 1), tall = photos.filter(p => p.ar < 1);
+    const wideRows = [], tallRows = [];
+    while (tall.length >= 3) tallRows.push(tall.splice(0, 3));
+    if (tall.length) tallRows.push([...wide.splice(-(3 - tall.length)), ...tall]);
+    while (wide.length) wideRows.push(wide.splice(0, wide.length === 4 || wide.length === 2 ? 2 : 3));
+    const rows = [], every = Math.max(1, Math.round(wideRows.length / (tallRows.length + 1)));
+    while (wideRows.length || tallRows.length) {
+      rows.push(...wideRows.splice(0, every));
+      if (tallRows.length) rows.push(tallRows.shift());
+    }
+    return rows;
+  }
+
+  const button = (name, cls) => `<button type="button" class="${cls} tr" data-view="${name}">${name}</button>`;
+  list.innerHTML = button('Overview', 'photo-head') + data.categories.map(cat =>
+    button(cat.name, 'photo-head') + cat.folders.map(f => f.link
+      ? `<a class="photo-item tr" href="${f.link}" target="_blank" rel="noopener">${f.title} ↗</a>`
+      : button(f.title, 'photo-item')).join('')).join('');
+
+  const jump = y => window.scrollTo({ top: y, behavior: 'instant' });
+  let now = 'Overview', open = -1, back = 0;
+
+  function grid(name, y) {
+    now = name;
+    open = -1;
+    list.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === name));
+    summary.innerHTML = `<span class="tr">${name}</span>`;
+    let n = 0;
+    view.innerHTML = `<div class="photo-rows${name === 'Overview' ? '' : ' is-series'}">` + views[name].map(row =>
+      '<div class="photo-row">' + row.map(p => {
+        const i = n++;
+        return `<button type="button" class="photo" style="--ar:${p.ar.toFixed(4)}" data-i="${i}">
+          <img src="small-${p.src}" alt="${p.alt || p.series}" loading="${i < 6 ? 'eager' : 'lazy'}"></button>`;
+      }).join('') + '</div>').join('') + '</div>';
+    jump(y || 0);
+  }
+
+  function photo(i) {
+    const all = views[now].flat();
+    if (open < 0) back = window.scrollY;
+    open = (i + all.length) % all.length;
+    const p = all[open];
+    view.innerHTML = `
+      <div class="photo-stage">
+        <img src="${p.src}" alt="${p.alt || p.series}" style="--ar:${p.ar.toFixed(4)};background-image:url('small-${p.src}')">
+        <button type="button" data-step="-1" aria-label="Previous photo"></button>
+        <button type="button" data-step="1" aria-label="Next photo"></button>
+      </div>
+      <div class="photo-bar">
+        <span>${open + 1} <span class="tr">of</span> ${all.length}</span>
+        <span><span class="tr">${p.series}</span>${p.analog ? ' · <span class="tr">Analog picture</span>' : ''}</span>
+        <button type="button" class="tr" data-close>All photos</button>
+      </div>`;
+    new Image().src = all[(open + 1) % all.length].src; // have the next one ready
+    jump(0);
+  }
+
+  // photos go from blurred to sharp as they arrive
+  view.addEventListener('load', e => e.target.classList.add('is-in'), true);
+  view.addEventListener('error', e => {
+    const img = e.target;
+    if (img.src.includes('small-')) img.src = img.src.replace('small-', ''); // no light version yet: use the full photo
+    else img.classList.add('is-in');
+  }, true);
+
+  list.addEventListener('click', e => {
+    const b = e.target.closest('[data-view]');
+    if (!b) return;
+    if (phone.matches) index.open = false;
+    grid(b.dataset.view);
+  });
+  view.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.i) photo(+b.dataset.i);
+    else if (b.dataset.step) photo(open + +b.dataset.step);
+    else grid(now, back);
+  });
+  document.addEventListener('keydown', e => {
+    if (open < 0) return;
+    if (e.key === 'ArrowRight') photo(open + 1);
+    if (e.key === 'ArrowLeft') photo(open - 1);
+    if (e.key === 'Escape') grid(now, back);
+  });
+
+  // on phones the index folds into a bar under the nav
+  const fold = () => { index.open = !phone.matches; };
+  phone.addEventListener('change', fold);
+  fold();
+  grid('Overview');
 }
 
 // ---- video provider helpers ----
@@ -312,7 +314,7 @@ function renderFilmPage(container, videos) {
     <div class="film-stage">
       <div class="film-top">
         <h1>${v.title}</h1>
-        <a class="film-back" href="works.html">← All works</a>
+        <a class="film-back" href="videos.html">← All videos</a>
       </div>
       <div class="film-player">${videoPlayerHTML(v)}</div>
       <div class="film-info">
@@ -492,7 +494,11 @@ function orderHero(photos) {
 }
 
 function waitForImages() {
-  const imgs = Array.from(document.images);
+  // lazy photos far outside the screen have not started loading: don't wait for them
+  const imgs = Array.from(document.images).filter(img => {
+    const r = img.getBoundingClientRect();
+    return img.loading !== 'lazy' || (r.top < innerHeight && r.left < innerWidth);
+  });
   return Promise.all(imgs.map(img => {
     if (img.complete) return Promise.resolve();
     return new Promise(resolve => {
@@ -536,9 +542,9 @@ function hidePageLoader() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   initNav();
+  initWorksMenu(); // before the link motion, so a tap on Works can stay on the page
   initLinkMotion();
   initReducedMotionVideo();
-  const lightbox = buildLightbox();
 
   const tasks = [];
 
@@ -552,32 +558,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
   }
 
-  // Works page: photography categories + films
-  const worksPhotos = document.querySelector('[data-works="photography"]');
-  const worksVideos = document.querySelector('[data-works="videography"]');
-  if (worksPhotos) {
+  // Photography page: index + photos
+  const photoPage = document.querySelector('[data-works="photography"]');
+  if (photoPage) {
     tasks.push(
       fetch('photos.json')
         .then(r => r.json())
-        .then(data => {
-          data.categories.forEach((cat, i) => {
-            const header = document.createElement('div');
-            header.className = 'cat-header';
-            header.innerHTML = `
-              <span class="cat-index">${String(i + 1).padStart(2, '0')} / ${String(data.categories.length).padStart(2, '0')}</span>
-              <h2>${cat.name}</h2>
-              <span class="rule"></span>
-            `;
-            worksPhotos.appendChild(header);
-
-            const grid = document.createElement('div');
-            grid.className = 'gallery';
-            worksPhotos.appendChild(grid);
-            renderFolderGrid(grid, cat.folders, lightbox, cat.name);
-          });
-        })
+        .then(data => renderPhotoIndex(photoPage, data))
     );
   }
+
+  // Video page: all the films
+  const worksVideos = document.querySelector('[data-works="videography"]');
   if (worksVideos) {
     tasks.push(
       fetch('videos.json')
@@ -586,7 +578,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
   }
 
-  // Video page: one film
+  // One film
   const filmPage = document.querySelector('[data-film]');
   if (filmPage) {
     tasks.push(
