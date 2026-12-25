@@ -188,9 +188,10 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
   list-style: none;
   margin: 0;
   padding: 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -271,9 +272,8 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
     margin-bottom: 0;
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 21px;
-    color: var(--ink);
     transition: font-size 0.25s ease;
   }
   /* full-width rows: grow the text itself so the row never overflows */
@@ -283,7 +283,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
   .nav-links a.is-pressed { transform: none; }
   .nav-links a:active,
   .nav-links a:focus-visible,
-  .nav-links a.is-pressed { font-size: 16px; }
+  .nav-links a.is-pressed { font-size: 17px; }
 }
 
 /* Home on phones: light background, no burger or arrows, page links in a row under the photo */
@@ -297,15 +297,17 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
     --photo-half: min((100vw - 56px) / 3, var(--h) / 2 - 110px);
     display: flex;
     justify-content: center;
-    gap: clamp(22px, 8vw, 40px);
+    gap: clamp(18px, 7vw, 40px);
     position: absolute;
     top: calc(var(--h) / 2 + var(--photo-half) + 22px);
     left: 0;
     right: 0;
     z-index: 30;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 17px;
+    font-family: var(--font-display);
+    font-size: clamp(13px, 3.6vw, 14px);
     font-weight: 300;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     line-height: 1.25;
   }
   .hero-links a {
@@ -926,9 +928,10 @@ form.contact-form { display: grid; gap: 22px; }
   right: var(--gutter);
   top: 50%;
   transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.04em;
   z-index: 160;
 }
 .lang-current {
@@ -1046,7 +1049,7 @@ form.contact-form { display: grid; gap: 22px; }
   .nav-works.is-open > a::before { transform: translateY(4px) rotate(225deg); }
   .nav-sub { display: none; }
   .nav-works.is-open .nav-sub { display: block; }
-  .nav-sub a { padding-left: 22px; }
+  .nav-links .nav-sub a { padding-left: 22px; color: var(--ink); }
   /* phone Home: they appear in a second row, under Works / About me / Contact */
   .hero-sub {
     position: absolute;
