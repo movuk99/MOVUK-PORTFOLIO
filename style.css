@@ -14,8 +14,7 @@
   --coral: #FF5A3C;
 
   --font-display: 'Josefin Sans', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Work Sans', sans-serif;
 
   --gutter: clamp(20px, 4vw, 56px);
   --nav-h: 76px;
@@ -38,7 +37,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -538,7 +537,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
   gap: 28px;
   flex-wrap: wrap;
   margin-top: 24px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 13px;
   color: var(--stone);
 }
@@ -623,7 +622,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
 }
 .film-top h1 { font-size: clamp(24px, 3.4vw, 40px); line-height: 1.1; }
 .film-back {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -665,7 +664,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
 .film-nav a { color: var(--ink); text-decoration: none; display: grid; gap: 6px; max-width: 45%; }
 .film-nav a:last-child { text-align: right; margin-left: auto; }
 .film-nav small {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -773,7 +772,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
   gap: 14px;
 }
 .more-work-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--stone);
@@ -832,7 +831,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
 form.contact-form { display: grid; gap: 22px; }
 .field { display: grid; gap: 8px; }
 .field label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -855,7 +854,7 @@ form.contact-form { display: grid; gap: 22px; }
 .btn {
   justify-self: start;
   margin-top: 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -870,7 +869,7 @@ form.contact-form { display: grid; gap: 22px; }
 
 .form-note {
   margin-top: 18px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   color: var(--stone-light);
   display: none;
