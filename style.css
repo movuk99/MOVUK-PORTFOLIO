@@ -1117,7 +1117,8 @@ form.contact-form { display: grid; gap: 22px; }
   max-height: calc(100vh - var(--nav-h) - 40px);
   overflow-y: auto;
   scrollbar-width: none;
-  padding-left: 12px;
+  margin-left: -12px; /* room for the dash to slide in */
+  padding-left: 24px;
 }
 .photo-index::-webkit-scrollbar { display: none; }
 .photo-index summary { display: none; }
@@ -1136,22 +1137,24 @@ form.contact-form { display: grid; gap: 22px; }
   line-height: 1.3;
   letter-spacing: 0.06em;
 }
-/* the cursor turns a name gray and brings a dash in front of it; the open one stays coral */
+/* the cursor turns a name gray while a dash slides in up to it; on the way out the dash
+   slides back and fades. The open name stays coral */
 .photo-list > * { transition: color 0.5s ease-out; }
 .photo-list > ::before {
   content: "-";
   position: absolute;
   left: -10px;
   opacity: 0;
-  transition: opacity 0.5s ease-out;
+  transform: translateX(-11px);
+  transition: transform 0.5s ease, opacity 0.5s ease;
 }
 .photo-list > .photo-item::before { left: 0; }
 @media (hover: hover) {
   .photo-list > :hover { color: #919191; }
-  .photo-list > :hover::before { opacity: 1; }
+  .photo-list > :hover::before { opacity: 1; transform: none; transition: transform 0.5s ease; }
 }
 .photo-list > [aria-current="true"] { color: var(--coral); }
-.photo-list > [aria-current="true"]::before { opacity: 1; }
+.photo-list > [aria-current="true"]::before { opacity: 1; transform: none; transition: transform 0.5s ease; }
 
 /* every photo keeps its own shape and each row fills the width */
 .photo-rows { --gap: 8px; display: grid; gap: var(--gap); }
@@ -1227,6 +1230,7 @@ form.contact-form { display: grid; gap: 22px; }
     top: var(--nav-h);
     z-index: 10;
     max-height: none;
+    margin: 0;
     padding: 0;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
@@ -1291,4 +1295,6 @@ form.contact-form { display: grid; gap: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .photo img.is-in { animation: none; }
+  .photo-list > *,
+  .photo-list > ::before { transition: none !important; }
 }
