@@ -290,10 +290,12 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
 @media (max-width: 720px) {
   .site-nav--home { background: transparent; }
   .site-nav--home .nav-toggle { display: none; }
-  .hero-links {
+  :root {
     --h: 100vh;
     /* half the height of the centered 3:2 photo (see .hero-slider .slide) */
     --photo-half: min((100vw - 56px) / 3, var(--h) / 2 - 110px);
+  }
+  .hero-links {
     display: flex;
     justify-content: center;
     gap: clamp(18px, 7vw, 40px);
@@ -491,7 +493,7 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
 /* Home on phones: side margins around the uncropped photo, with the two arrows in them (swiping works too) */
 @media (max-width: 720px) {
   .hero-slider .slide { inset: 110px 28px; }
-  @supports (height: 100svh) { .hero-links { --h: 100svh; } }
+  @supports (height: 100svh) { :root { --h: 100svh; } }
   .hero-slider .slider-arrow {
     top: 50%;
     width: 44px; /* easy to tap; the arrow itself stays in the white margin */
@@ -501,7 +503,16 @@ body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
   .hero-slider .slider-arrow.prev { left: 0; justify-content: flex-start; }
   .hero-slider .slider-arrow.next { right: 0; justify-content: flex-end; }
   .slider-arrow svg { width: 18px; height: 18px; stroke-width: 1.7; filter: none; }
-  .hero-slider .slider-dots { bottom: clamp(20px, 4vw, 36px); }
+  /* tiny dots right under the page links; they step down when Works opens its second row */
+  .hero-slider .slider-dots {
+    top: calc(var(--h) / 2 + var(--photo-half) + 60px);
+    bottom: auto;
+    gap: 7px;
+    transition: top 0.2s ease;
+  }
+  body:has(.hero-links.is-open) .hero-slider .slider-dots { top: calc(var(--h) / 2 + var(--photo-half) + 90px); }
+  .hero-slider .slider-dots button { width: 3px; height: 3px; background: rgba(21, 23, 26, 0.18); }
+  .hero-slider .slider-dots button.is-active { background: rgba(21, 23, 26, 0.6); transform: none; }
 }
 
 /* Works: same side margins as Home, with the whole 16:9 video uncropped; scroll arrow in the bottom band */
