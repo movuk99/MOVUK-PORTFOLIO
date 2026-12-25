@@ -916,6 +916,10 @@ form.contact-form { display: grid; gap: 22px; }
 }
 .footer-col a { transition: color 0.2s ease; }
 .footer-col a:hover { color: var(--coral); }
+/* a click on Works unfolds Photography and Video under it */
+.footer-sub { display: none; padding-left: 16px; }
+.footer-works.is-open .footer-sub { display: block; }
+.footer-works.is-open > a { color: var(--coral); }
 .footer-icons {
   display: flex;
   gap: 16px;

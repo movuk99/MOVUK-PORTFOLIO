@@ -16,7 +16,7 @@
   const TARGETS = [
     '.nav-links a', '.hero-links a',
     '.loader-row > span',
-    '.footer-col h4', '.footer-col p', '.footer-col > a',
+    '.footer-col h4', '.footer-col p', '.footer-col > a', '.footer-works a',
     '.eyebrow', '.hero h1', '.tr',
     '.about-copy > p', '.places-section h2', '.place-overlay span', '.more-work-label',
     '.contact-intro h1', '.contact-intro > p', '.contact-form label', '.contact-form .btn',

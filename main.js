@@ -15,10 +15,11 @@ function initNav() {
 
 // ---- Works: a small menu with Photography and Video ----
 // The cursor opens it (CSS). On touch screens, in the phone menu and on the
-// phone Home, a tap on Works opens it instead of leaving the page.
+// phone Home, a tap on Works opens it instead of leaving the page. In the footer,
+// a click always opens it.
 function initWorksMenu() {
   const phone = window.matchMedia('(max-width: 720px)');
-  document.querySelectorAll('.nav-works, .hero-links').forEach(box => {
+  document.querySelectorAll('.nav-works, .hero-links, .footer-works').forEach(box => {
     const link = box.querySelector('a[aria-haspopup]');
     if (!link) return;
     const set = open => {
@@ -28,7 +29,7 @@ function initWorksMenu() {
     let touch = false;
     link.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
     link.addEventListener('click', e => {
-      if (touch || phone.matches) {
+      if (touch || phone.matches || box.matches('.footer-works')) {
         e.preventDefault();
         e.stopImmediatePropagation(); // no page change
         set(!box.classList.contains('is-open'));
