@@ -2,63 +2,76 @@
   "hero": [
     {
       "src": "hero-01.jpg",
-      "alt": "Ornate white Buddhist temple with intricate guardian statues lining a bridge, Thailand"
+      "alt": "Ornate white temple with guardian statues lining a bridge, Wat Rong Khun, Chiang Rai, Thailand",
+      "alt_es": "Templo blanco ornamentado con estatuas guardianas junto a un puente, Wat Rong Khun, Chiang Rai, Tailandia"
     },
     {
       "src": "hero-02.jpg",
-      "alt": "Black and white view of the Shanghai skyline across the river",
+      "alt": "Black and white view of the Shanghai skyline across the river, China",
+      "alt_es": "Vista en blanco y negro del horizonte de Shanghái al otro lado del río, China",
       "bw": true
     },
     {
       "src": "hero-04.jpg",
-      "alt": "Hikers walking toward a mountain lake with the sun flaring overhead, Pyrenees"
+      "alt": "Hikers walking toward a mountain lake with the sun flaring overhead, Sierra de Gredos, Spain",
+      "alt_es": "Grupo de senderismo caminando hacia una laguna con el sol de frente, Sierra de Gredos, España"
     },
     {
       "src": "hero-05.jpg",
       "alt": "Black and white photo of two Maasai men walking with sticks across a misty valley, Tanzania",
+      "alt_es": "Foto en blanco y negro de dos hombres masái caminando con bastones por un valle con bruma, Tanzania",
       "bw": true
     },
     {
       "src": "hero-06.jpg",
-      "alt": "Granite dome lit by pink sunset light"
+      "alt": "Half Dome lit by pink sunset light, Yosemite National Park, California",
+      "alt_es": "Half Dome con luz rosa al atardecer, Parque Nacional de Yosemite, California"
     },
     {
       "src": "hero-07.jpg",
-      "alt": "View through a boat window of the ocean and distant islands in warm filtered light"
+      "alt": "View through a boat window of the ocean and distant islands in warm filtered light, Philippines",
+      "alt_es": "Vista por la ventana de un barco del mar e islas lejanas con luz cálida, Filipinas"
     },
     {
       "src": "hero-08.jpg",
-      "alt": "Nighttime street in Bangkok lined with shop signs, with an illuminated temple spire in the distance"
+      "alt": "Nighttime street in Bangkok lined with shop signs, with the illuminated spire of Wat Arun in the distance",
+      "alt_es": "Calle de Bangkok de noche llena de letreros, con la torre iluminada de Wat Arun al fondo"
     },
     {
       "src": "hero-12.jpg",
-      "alt": "Black and white photo of climbers resting on a snowy mountain summit ridge",
+      "alt": "Black and white photo of climbers resting on a snowy summit ridge on Mount Toubkal, Morocco",
+      "alt_es": "Foto en blanco y negro de montañistas descansando en una cresta nevada del monte Toubkal, Marruecos",
       "bw": true
     },
     {
       "src": "hero-13.jpg",
       "alt": "Sunset over a rocky volcanic crater with lens flare",
+      "alt_es": "Atardecer sobre un cráter volcánico rocoso con destellos de luz",
       "w": 1818,
       "h": 1228
     },
     {
       "src": "hero-14.jpg",
-      "alt": "Misty view near the summit of Mount Kilimanjaro with snow patches and clouds below"
+      "alt": "Misty view near the summit of Mount Kilimanjaro with snow patches and clouds below",
+      "alt_es": "Vista con niebla cerca de la cima del Kilimanjaro, con nieve y nubes abajo"
     },
     {
       "src": "hero-15.jpg",
       "alt": "Black and white view of a cable car line over a mountain valley with sun rays",
+      "alt_es": "Vista en blanco y negro de un teleférico sobre un valle de montaña con rayos de sol",
       "bw": true,
       "w": 2000,
       "h": 1336
     },
     {
       "src": "hero-16.jpg",
-      "alt": "Double exposure silhouette of a person in a cap against a coastal sunset, Ribadesella"
+      "alt": "Double exposure silhouette of a person in a cap against a coastal sunset, Ribadesella, Asturias",
+      "alt_es": "Silueta en doble exposición de una persona con gorra frente al atardecer en la costa, Ribadesella, Asturias"
     },
     {
       "src": "hero-17.jpg",
-      "alt": "Black and white photo of two surfers carrying their boards into the waves",
+      "alt": "Black and white photo of two surfers carrying their boards into the waves in Galicia, Spain",
+      "alt_es": "Foto en blanco y negro de dos surfistas entrando al mar con sus tablas en Galicia, España",
       "bw": true
     }
   ],
@@ -110,85 +123,99 @@
           "photos": [
             {
               "src": "outdoor-ie-surf-club-galicia-portada.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Black and white photo of two surfers carrying their boards into the waves in Galicia, Spain",
+              "alt_es": "Foto en blanco y negro de dos surfistas entrando al mar con sus tablas en Galicia, España",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ie-surf-club-galicia-13.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Two surfers standing behind their upright boards on the seafront in Galicia, black and white",
+              "alt_es": "Dos surfistas detrás de sus tablas en vertical junto al mar en Galicia, en blanco y negro",
               "w": 1467,
               "h": 2200
             },
             {
               "src": "outdoor-ie-surf-club-galicia-06.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Two surfers in wetsuits smiling with their boards on a beach in Galicia, Spain",
+              "alt_es": "Dos surfistas con neopreno sonríen con sus tablas en una playa de Galicia, España",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ie-surf-club-galicia-01.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Black and white photo of two surfers walking along the shore under a cliff in Galicia",
+              "alt_es": "Foto en blanco y negro de dos surfistas caminando por la orilla bajo un acantilado en Galicia",
               "w": 2200,
               "h": 1474
             },
             {
               "src": "outdoor-ie-surf-club-galicia-03.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Surfer paddling through rough waves off the coast of Galicia, Spain",
+              "alt_es": "Surfista remando entre olas fuertes frente a la costa de Galicia, España",
               "w": 2200,
               "h": 1479
             },
             {
               "src": "outdoor-ie-surf-club-galicia-04.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Surfer riding a wave on a pink board in Galicia, Spain",
+              "alt_es": "Surfista sobre una ola con una tabla rosa en Galicia, España",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ie-surf-club-galicia-07.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Group of surfers in wetsuits cheering with their boards on a beach in Galicia",
+              "alt_es": "Grupo de surfistas con neopreno celebrando con sus tablas en una playa de Galicia",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ie-surf-club-galicia-11.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Surfers sitting on mats inside a surf school in Galicia, black and white",
+              "alt_es": "Surfistas sentados en colchonetas dentro de una escuela de surf en Galicia, en blanco y negro",
               "w": 1467,
               "h": 2200
             },
             {
               "src": "outdoor-ie-surf-club-galicia-02.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Three surfers walking out of the sea in the mist in Galicia, black and white",
+              "alt_es": "Tres surfistas caminando en el mar entre la bruma en Galicia, en blanco y negro",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ie-surf-club-galicia-05.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Surfer standing on wet sand with a white board under his arm in Galicia, Spain",
+              "alt_es": "Surfista de pie en la arena mojada con una tabla blanca bajo el brazo en Galicia, España",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ie-surf-club-galicia-12.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Surf lesson around a row of blue boards on a beach in Galicia, Spain",
+              "alt_es": "Clase de surf alrededor de una fila de tablas azules en una playa de Galicia, España",
               "w": 1467,
               "h": 2200
             },
             {
               "src": "outdoor-ie-surf-club-galicia-10.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Black and white flash portrait of a young woman balancing a can on her head at a party",
+              "alt_es": "Retrato con flash en blanco y negro de una joven con una lata en equilibrio sobre la cabeza en una fiesta",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ie-surf-club-galicia-08.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Black and white view of a bay in Galicia with a line of surfers in the water",
+              "alt_es": "Vista en blanco y negro de una bahía en Galicia con una fila de surfistas en el agua",
               "w": 2200,
               "h": 1364
             },
             {
               "src": "outdoor-ie-surf-club-galicia-09.jpg",
-              "alt": "Photo from IE Surf Galicia 26",
+              "alt": "Black and white group photo of the IE surf trip by the sea in Galicia, 2026",
+              "alt_es": "Foto de grupo en blanco y negro del viaje de surf de IE junto al mar en Galicia, 2026",
               "w": 2200,
               "h": 1467
             }
@@ -199,42 +226,48 @@
           "photos": [
             {
               "src": "outdoor-kilimanjaro-portada.jpg",
-              "alt": "Photo from Kilimanjaro",
+              "alt": "Film photo of a hiker below the snowy slopes of Mount Kilimanjaro, Tanzania",
+              "alt_es": "Foto analógica de una persona de trekking bajo las laderas nevadas del Kilimanjaro, Tanzania",
               "analog": true,
               "w": 2200,
               "h": 1486
             },
             {
               "src": "outdoor-kilimanjaro-analog-01.jpg",
-              "alt": "Photo from Kilimanjaro",
+              "alt": "Film photo of the snowy ridge of Kilimanjaro with Mawenzi peak in the distance",
+              "alt_es": "Foto analógica de la cresta nevada del Kilimanjaro con el pico Mawenzi al fondo",
               "analog": true,
               "w": 2200,
               "h": 1486
             },
             {
               "src": "outdoor-kilimanjaro-analog-02.jpg",
-              "alt": "Photo from Kilimanjaro",
+              "alt": "Film photo of an expedition camp among trees on Mount Kilimanjaro, Tanzania",
+              "alt_es": "Foto analógica de un campamento de expedición entre árboles en el Kilimanjaro, Tanzania",
               "analog": true,
               "w": 1818,
               "h": 1228
             },
             {
               "src": "outdoor-kilimanjaro-analog-03.jpg",
-              "alt": "Photo from Kilimanjaro",
+              "alt": "Film photo of golden light on the summit cliffs of Mount Kilimanjaro",
+              "alt_es": "Foto analógica de luz dorada sobre los acantilados de la cima del Kilimanjaro",
               "analog": true,
               "w": 2200,
               "h": 1486
             },
             {
               "src": "outdoor-kilimanjaro-analog-04.jpg",
-              "alt": "Photo from Kilimanjaro",
+              "alt": "Film photo of a mountaineer walking on snow high on Kilimanjaro, with Mawenzi peak behind",
+              "alt_es": "Foto analógica de una persona caminando sobre la nieve en lo alto del Kilimanjaro, con el pico Mawenzi detrás",
               "analog": true,
               "w": 2200,
               "h": 1486
             },
             {
               "src": "outdoor-kilimanjaro-analog-05.jpg",
-              "alt": "Photo from Kilimanjaro",
+              "alt": "Film photo of snow and volcanic rock near the summit of Mount Kilimanjaro",
+              "alt_es": "Foto analógica de nieve y roca volcánica cerca de la cima del Kilimanjaro",
               "analog": true,
               "w": 2200,
               "h": 1486
@@ -246,73 +279,85 @@
           "photos": [
             {
               "src": "outdoor-ngoro-ngoro-portada.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Black and white photo of two Maasai men with walking sticks above a wide valley in Ngorongoro, Tanzania",
+              "alt_es": "Foto en blanco y negro de dos hombres masái con bastones frente a un amplio valle en Ngorongoro, Tanzania",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-ngoro-ngoro-01.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Two giraffes with crossed necks among acacia trees in Tanzania, black and white wildlife photo",
+              "alt_es": "Dos jirafas con los cuellos cruzados entre acacias en Tanzania, foto de fauna en blanco y negro",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-ngoro-ngoro-02.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Black and white portrait of a dik-dik antelope in tall grass, Tanzania",
+              "alt_es": "Retrato en blanco y negro de un antílope dik-dik entre la hierba alta, Tanzania",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-ngoro-ngoro-03.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Acacia trees on a hillside in Ngorongoro, Tanzania, black and white landscape",
+              "alt_es": "Acacias en una ladera de Ngorongoro, Tanzania, paisaje en blanco y negro",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-ngoro-ngoro-04.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Lion standing in the grass at the edge of a dark hill in Ngorongoro, Tanzania",
+              "alt_es": "León de pie en la hierba al borde de una colina oscura en Ngorongoro, Tanzania",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ngoro-ngoro-05.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Lone zebra walking across the misty plain of the Ngorongoro Crater, Tanzania",
+              "alt_es": "Cebra solitaria caminando por la llanura con bruma del cráter del Ngorongoro, Tanzania",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ngoro-ngoro-06.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Zebra and a crowned crane on the plains of Ngorongoro, Tanzania, black and white",
+              "alt_es": "Cebra y una grulla coronada en las llanuras de Ngorongoro, Tanzania, en blanco y negro",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ngoro-ngoro-07.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Stork reflected in still water in Ngorongoro, Tanzania, minimalist black and white photo",
+              "alt_es": "Cigüeña reflejada en agua en calma en Ngorongoro, Tanzania, foto minimalista en blanco y negro",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-ngoro-ngoro-08.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Lone elephant on the open plain of the Ngorongoro Crater, Tanzania",
+              "alt_es": "Elefante solitario en la llanura abierta del cráter del Ngorongoro, Tanzania",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-ngoro-ngoro-09.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Spotted hyena walking through the grass in Ngorongoro, Tanzania",
+              "alt_es": "Hiena manchada caminando entre la hierba en Ngorongoro, Tanzania",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-ngoro-ngoro-10.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Hippos with only their heads above the water in Ngorongoro, Tanzania",
+              "alt_es": "Hipopótamos con solo la cabeza fuera del agua en Ngorongoro, Tanzania",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-ngoro-ngoro-11.jpg",
-              "alt": "Photo from Ngorongoro",
+              "alt": "Baboon sitting on a wall in front of dense forest in Ngorongoro, Tanzania",
+              "alt_es": "Babuino sentado en un muro frente a un bosque denso en Ngorongoro, Tanzania",
               "w": 2200,
               "h": 1466
             }
@@ -339,121 +384,141 @@
           "photos": [
             {
               "src": "outdoors-club-11.jpg",
-              "alt": "Hikers crossing a boulder field toward a mountain lake",
+              "alt": "Hikers crossing a boulder field toward a mountain lake in the Sierra de Gredos, Spain",
+              "alt_es": "Grupo de senderismo cruzando un campo de rocas hacia una laguna en la Sierra de Gredos, España",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-14.jpg",
               "alt": "Group of hikers with backpacks in front of granite rocks",
+              "alt_es": "Grupo de senderismo con mochilas frente a rocas de granito",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-12.jpg",
               "alt": "Ibex standing among the rocks in bright sunlight",
+              "alt_es": "Cabra montés entre las rocas con luz de sol intensa",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-16.jpg",
               "alt": "Two friends in sunglasses resting on the grass in the mountains",
+              "alt_es": "Dos amigas con lentes de sol descansando en la hierba en la montaña",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-03.jpg",
               "alt": "Two hikers standing on a boulder below thick fog",
+              "alt_es": "Dos personas de pie sobre una roca bajo una niebla espesa",
               "w": 1200,
               "h": 1600
             },
             {
               "src": "outdoors-club-04.jpg",
               "alt": "Outdoors Club group cheering between granite walls",
+              "alt_es": "Grupo del Outdoors Club celebrando entre paredes de granito",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-01.jpg",
               "alt": "Orange light on a mountain ridge under a teal sky",
+              "alt_es": "Luz naranja sobre una cresta de montaña bajo un cielo verde azulado",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-05.jpg",
               "alt": "Three hikers standing in the snow and fog",
+              "alt_es": "Tres personas de pie en la nieve y la niebla",
               "w": 1600,
               "h": 1200
             },
             {
               "src": "outdoors-club-02.jpg",
               "alt": "Silhouettes of hikers waving from a dark ridge",
+              "alt_es": "Siluetas de un grupo saludando desde una cresta oscura",
               "w": 1600,
               "h": 1200
             },
             {
               "src": "outdoors-club-07.jpg",
               "alt": "Hikers climbing over snowy rocks in the fog",
+              "alt_es": "Grupo subiendo por rocas nevadas entre la niebla",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-06.jpg",
               "alt": "Snow-covered boulders disappearing into the fog",
+              "alt_es": "Rocas cubiertas de nieve que desaparecen en la niebla",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-08.jpg",
               "alt": "Black and white photo of friends hugging in the rain by the cathedral of Santiago de Compostela",
+              "alt_es": "Foto en blanco y negro de amigos abrazándose bajo la lluvia junto a la catedral de Santiago de Compostela",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-10.jpg",
               "alt": "Hikers beside a mountain lake with the sun flaring overhead",
+              "alt_es": "Grupo de senderismo junto a una laguna de montaña con el sol de frente",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-17.jpg",
               "alt": "Three friends laughing together on the beach",
+              "alt_es": "Tres amigas riendo juntas en la playa",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-15.jpg",
               "alt": "Stream running through green and golden trees",
+              "alt_es": "Arroyo entre árboles verdes y dorados",
               "w": 2200,
               "h": 1650
             },
             {
               "src": "outdoors-club-09.jpg",
               "alt": "Black and white group photo in front of the cathedral of Santiago de Compostela",
+              "alt_es": "Foto de grupo en blanco y negro frente a la catedral de Santiago de Compostela",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-13.jpg",
               "alt": "Herd of brown cows on a rocky mountain path",
+              "alt_es": "Rebaño de vacas marrones en un camino rocoso de montaña",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-18.jpg",
               "alt": "Three friends standing on a golden beach",
+              "alt_es": "Tres amigas de pie en una playa dorada",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoors-club-20.jpg",
               "alt": "Orange sunset over dark hills",
+              "alt_es": "Atardecer naranja sobre colinas oscuras",
               "w": 1600,
               "h": 1200
             },
             {
               "src": "outdoors-club-19.jpg",
               "alt": "Two friends in the water with a bridge behind them",
+              "alt_es": "Dos amigas en el agua con un puente detrás",
               "w": 2200,
               "h": 1467
             }
@@ -464,55 +529,64 @@
           "photos": [
             {
               "src": "outdoor-tenerife-portada.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "Volcanic cliffs and breaking waves on the coast of Tenerife, Canary Islands",
+              "alt_es": "Acantilados volcánicos y olas rompiendo en la costa de Tenerife, Islas Canarias",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-tenerife-01.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "Person standing on a boulder on a rocky beach in Tenerife, with jagged mountains behind",
+              "alt_es": "Persona de pie sobre una roca en una playa de piedras de Tenerife, con montañas afiladas detrás",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-tenerife-02.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "Winding road through the dark mountain ridges of Tenerife, Canary Islands",
+              "alt_es": "Carretera con curvas entre las crestas oscuras de las montañas de Tenerife, Islas Canarias",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-tenerife-03.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "Mountain valley opening to a silver sea under the clouds in Tenerife",
+              "alt_es": "Valle de montaña que se abre a un mar plateado bajo las nubes en Tenerife",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-tenerife-04.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "People lying in the sun on a black sand beach in Tenerife, Canary Islands",
+              "alt_es": "Gente tomando el sol en una playa de arena negra en Tenerife, Islas Canarias",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-tenerife-05.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "Two friends shaking hands in the sea in front of the Los Gigantes cliffs, Tenerife",
+              "alt_es": "Dos amigos dándose la mano en el mar frente a los acantilados de Los Gigantes, Tenerife",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-tenerife-06.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "The Los Gigantes cliffs rising over the ocean with small boats below, Tenerife",
+              "alt_es": "Los acantilados de Los Gigantes sobre el océano con barcos pequeños, Tenerife",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "outdoor-tenerife-07.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "Person sitting on dark boulders under a volcanic rock wall in Tenerife",
+              "alt_es": "Persona sentada sobre rocas oscuras bajo una pared volcánica en Tenerife",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "outdoor-tenerife-08.jpg",
-              "alt": "Photo from Tenerife",
+              "alt": "Wave rolling toward the shore by the Los Gigantes cliffs at sunset, Tenerife",
+              "alt_es": "Ola llegando a la orilla junto a los acantilados de Los Gigantes al atardecer, Tenerife",
               "w": 2200,
               "h": 1466
             }
@@ -523,79 +597,92 @@
           "photos": [
             {
               "src": "outdoor-toubkal-portada.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Black and white photo of climbers resting beside icy rocks on Mount Toubkal, Morocco",
+              "alt_es": "Foto en blanco y negro de montañistas descansando junto a rocas con hielo en el monte Toubkal, Marruecos",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-toubkal-01.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Two mountaineers with backpacks outside a mud-brick house in the Atlas Mountains, Morocco",
+              "alt_es": "Dos montañistas con mochilas frente a una casa de adobe en las montañas del Atlas, Marruecos",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-toubkal-02.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Black and white group portrait of the OCMT expedition to Mount Toubkal, Morocco",
+              "alt_es": "Retrato de grupo en blanco y negro de la expedición de OCMT al monte Toubkal, Marruecos",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "outdoor-toubkal-03.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Snowy Atlas ridge under a purple dawn sky near Mount Toubkal, Morocco",
+              "alt_es": "Cresta nevada del Atlas bajo un cielo morado al amanecer cerca del monte Toubkal, Marruecos",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-toubkal-04.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Silhouette of a climber sitting in the snow at dawn below the Atlas Mountains, Morocco",
+              "alt_es": "Silueta de una persona sentada en la nieve al amanecer bajo las montañas del Atlas, Marruecos",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-toubkal-05.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Mountaineer with trekking poles climbing a snow slope on Mount Toubkal, Morocco",
+              "alt_es": "Montañista con bastones subiendo una pendiente de nieve en el monte Toubkal, Marruecos",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-toubkal-06.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Line of mountaineers climbing a steep snow slope on Mount Toubkal, Morocco",
+              "alt_es": "Fila de montañistas subiendo una pendiente empinada de nieve en el monte Toubkal, Marruecos",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "outdoor-toubkal-07.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Three mountaineers crossing a snowy valley as sunrise lights the Atlas peaks, Morocco",
+              "alt_es": "Tres montañistas cruzando un valle nevado mientras el amanecer ilumina los picos del Atlas, Marruecos",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "outdoor-toubkal-08.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Black and white portrait of a climber beside ice-covered rocks on Mount Toubkal",
+              "alt_es": "Retrato en blanco y negro de una persona junto a rocas cubiertas de hielo en el monte Toubkal",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "outdoor-toubkal-09.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Small group of climbers below a snow couloir on Mount Toubkal, Morocco",
+              "alt_es": "Pequeño grupo de montañistas bajo un corredor de nieve en el monte Toubkal, Marruecos",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "outdoor-toubkal-10.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Mountaineer smoking on a wooden porch in the Atlas Mountains, Morocco",
+              "alt_es": "Montañista fumando en un porche de madera en las montañas del Atlas, Marruecos",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "outdoor-toubkal-11.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Snow-streaked valley in the Atlas Mountains under a deep blue sky, Morocco",
+              "alt_es": "Valle con nieve en las montañas del Atlas bajo un cielo azul intenso, Marruecos",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "outdoor-toubkal-12.jpg",
-              "alt": "Photo from Toubkal",
+              "alt": "Two mountaineers resting on a bench under a red rock face in the Atlas Mountains, Morocco",
+              "alt_es": "Dos montañistas descansando en un banco bajo una pared de roca roja en las montañas del Atlas, Marruecos",
               "w": 2200,
               "h": 1466
             }
@@ -606,19 +693,22 @@
           "photos": [
             {
               "src": "outdoor-yosemite-portada.jpg",
-              "alt": "Photo from Yosemite",
+              "alt": "Half Dome under a pink sunset sky in Yosemite National Park, California",
+              "alt_es": "Half Dome bajo un cielo rosa al atardecer en el Parque Nacional de Yosemite, California",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-yosemite-01.jpg",
-              "alt": "Photo from Yosemite",
+              "alt": "Dark granite walls of Yosemite Valley against a blue evening sky, California",
+              "alt_es": "Paredes oscuras de granito del valle de Yosemite contra un cielo azul al anochecer, California",
               "w": 2200,
               "h": 1467
             },
             {
               "src": "outdoor-yosemite-02.jpg",
-              "alt": "Photo from Yosemite",
+              "alt": "Half Dome at dusk under a violet sky in Yosemite National Park, California",
+              "alt_es": "Half Dome al anochecer bajo un cielo violeta en el Parque Nacional de Yosemite, California",
               "w": 1467,
               "h": 2200
             }
@@ -630,7 +720,8 @@
           "photos": [
             {
               "src": "outdoor-ocmt-cover.jpg",
-              "alt": "OCMT mountaineering logo over a misty mountain ridge"
+              "alt": "OCMT mountaineering logo over a misty mountain ridge",
+              "alt_es": "Logo de OCMT sobre una cresta de montaña con niebla"
             }
           ]
         }
@@ -644,28 +735,32 @@
           "photos": [
             {
               "src": "travel-cascais-portada.jpg",
-              "alt": "Photo from Cascais",
+              "alt": "Film photo of two people walking through a green field of wildflowers near Cascais, Portugal",
+              "alt_es": "Foto analógica de dos personas caminando por un campo verde con flores cerca de Cascais, Portugal",
               "analog": true,
               "w": 2200,
               "h": 1486
             },
             {
               "src": "travel-cascais-analog-01.jpg",
-              "alt": "Photo from Cascais",
+              "alt": "Film photo of a small domed stone pavilion in a green forest near Cascais, Portugal",
+              "alt_es": "Foto analógica de un pequeño pabellón de piedra con cúpula en un bosque verde cerca de Cascais, Portugal",
               "analog": true,
               "w": 2200,
               "h": 1486
             },
             {
               "src": "travel-cascais-analog-02.jpg",
-              "alt": "Photo from Cascais",
+              "alt": "Film photo of green cliffs above the Atlantic Ocean near Cascais, Portugal",
+              "alt_es": "Foto analógica de acantilados verdes sobre el océano Atlántico cerca de Cascais, Portugal",
               "analog": true,
               "w": 2200,
               "h": 1486
             },
             {
               "src": "travel-cascais-analog-03.jpg",
-              "alt": "Photo from Cascais",
+              "alt": "Film photo of a person sitting on the beach under a pink sunset, Portugal",
+              "alt_es": "Foto analógica de una persona sentada en la playa bajo un atardecer rosa, Portugal",
               "analog": true,
               "w": 1761,
               "h": 1228
@@ -677,31 +772,36 @@
           "photos": [
             {
               "src": "travel-china-portada.jpg",
-              "alt": "Photo from China",
+              "alt": "Black and white photo of the Shanghai skyline across the river, China",
+              "alt_es": "Foto en blanco y negro del horizonte de Shanghái al otro lado del río, China",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-china-01.jpg",
-              "alt": "Photo from China",
+              "alt": "Rider on a loaded scooter at a busy crossing in Shanghai, China, street photo",
+              "alt_es": "Persona en una moto con carga en un cruce con mucho tráfico en Shanghái, China, foto de calle",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-china-02.jpg",
-              "alt": "Photo from China",
+              "alt": "Red deck and white tower of the Nanpu Bridge seen from below, Shanghai, China",
+              "alt_es": "Tablero rojo y torre blanca del puente Nanpu vistos desde abajo, Shanghái, China",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-china-03.jpg",
-              "alt": "Photo from China",
+              "alt": "Golden Buddha statue inside a red temple hall in China",
+              "alt_es": "Estatua dorada de Buda dentro de una sala roja de un templo en China",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-china-04.jpg",
-              "alt": "Photo from China",
+              "alt": "Black and white photo of temple roofs in front of skyscrapers in Shanghai, China",
+              "alt_es": "Foto en blanco y negro de techos de un templo frente a rascacielos en Shanghái, China",
               "w": 2200,
               "h": 1467
             }
@@ -712,45 +812,52 @@
           "photos": [
             {
               "src": "travel-faro-portada.jpg",
-              "alt": "Photo from Faro",
+              "alt": "Film photo of two men sitting outside a pastry shop in Faro, Portugal",
+              "alt_es": "Foto analógica de dos hombres sentados afuera de una pastelería en Faro, Portugal",
               "analog": true,
               "w": 2200,
               "h": 1459
             },
             {
               "src": "travel-faro-01.jpg",
-              "alt": "Photo from Faro",
+              "alt": "Two women in front of a blue house covered in bougainvillea in Faro, Portugal",
+              "alt_es": "Dos mujeres frente a una casa azul cubierta de buganvilias en Faro, Portugal",
               "w": 1496,
               "h": 2200
             },
             {
               "src": "travel-faro-02.jpg",
-              "alt": "Photo from Faro",
+              "alt": "Portrait of a young woman looking out to sea on a beach near Faro, Portugal",
+              "alt_es": "Retrato de una joven mirando el mar en una playa cerca de Faro, Portugal",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-faro-03.jpg",
-              "alt": "Photo from Faro",
+              "alt": "Bright empty beach with a seagull overhead near Faro, Portugal",
+              "alt_es": "Playa luminosa y casi vacía con una gaviota cerca de Faro, Portugal",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-faro-04.jpg",
-              "alt": "Photo from Faro",
+              "alt": "Man looking out of the window of a ferry in Faro, Portugal",
+              "alt_es": "Hombre mirando por la ventana de un ferri en Faro, Portugal",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-faro-analog-05.jpg",
-              "alt": "Photo from Faro",
+              "alt": "Film photo of three friends sitting on a boat in Faro, Portugal",
+              "alt_es": "Foto analógica de tres amigas sentadas en un barco en Faro, Portugal",
               "analog": true,
               "w": 2200,
               "h": 1459
             },
             {
               "src": "travel-faro-analog-06.jpg",
-              "alt": "Photo from Faro",
+              "alt": "Film photo with light leaks of a young woman sitting on a bench in Faro, Portugal",
+              "alt_es": "Foto analógica con fugas de luz de una joven sentada en un banco en Faro, Portugal",
               "analog": true,
               "w": 2200,
               "h": 1459
@@ -762,49 +869,57 @@
           "photos": [
             {
               "src": "travel-philippines-portada.jpg",
-              "alt": "Photo from Philippines",
+              "alt": "Traditional outrigger boat under purple sunset clouds in the Philippines",
+              "alt_es": "Barco tradicional con balancines bajo nubes moradas al atardecer en Filipinas",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-philippines-01.jpg",
-              "alt": "Photo from Philippines",
+              "alt": "Ocean and distant islands seen through the green window of a boat in the Philippines",
+              "alt_es": "Mar e islas lejanas vistas por la ventana verde de un barco en Filipinas",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-philippines-02.jpg",
-              "alt": "Photo from Philippines",
+              "alt": "Woman in sunglasses on a boat with a man behind green glass in the Philippines",
+              "alt_es": "Mujer con lentes de sol en un barco y un hombre detrás de un vidrio verde en Filipinas",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-philippines-03.jpg",
-              "alt": "Photo from Philippines",
+              "alt": "Fire dancer drawing circles of light at night in the Philippines",
+              "alt_es": "Bailarín de fuego dibujando círculos de luz de noche en Filipinas",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-philippines-04.jpg",
-              "alt": "Photo from Philippines",
+              "alt": "Young man jumping to dunk a basketball on a beach in the Philippines",
+              "alt_es": "Joven saltando para encestar un balón en una playa de Filipinas",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-philippines-05.jpg",
-              "alt": "Photo from Philippines",
+              "alt": "Surfer paddling in turquoise water with green hills behind in the Philippines",
+              "alt_es": "Surfista remando en agua turquesa con colinas verdes al fondo en Filipinas",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-philippines-06.jpg",
-              "alt": "Photo from Philippines",
+              "alt": "Two surfers in the water on a wide bright beach in the Philippines",
+              "alt_es": "Dos surfistas en el agua en una playa amplia y luminosa de Filipinas",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-philippines-analog-07.jpg",
-              "alt": "Photo from Philippines",
+              "alt": "Film photo of a quiet sandy beach with a bamboo hut in the Philippines",
+              "alt_es": "Foto analógica de una playa tranquila con una cabaña de bambú en Filipinas",
               "analog": true,
               "w": 2200,
               "h": 1459
@@ -816,56 +931,64 @@
           "photos": [
             {
               "src": "travel-ribadesella-portada.jpg",
-              "alt": "Photo from Ribadesella",
+              "alt": "Double exposure film photo of a person in a cap against a coastal sunset in Ribadesella, Asturias",
+              "alt_es": "Foto analógica en doble exposición de una persona con gorra frente al atardecer en la costa de Ribadesella, Asturias",
               "analog": true,
               "w": 2200,
               "h": 1459
             },
             {
               "src": "travel-ribadesella-analog-01.jpg",
-              "alt": "Photo from Ribadesella",
+              "alt": "Film photo of apartment buildings and parked cars in Ribadesella, Asturias, Spain",
+              "alt_es": "Foto analógica de edificios y coches estacionados en Ribadesella, Asturias, España",
               "analog": true,
               "w": 2200,
               "h": 1459
             },
             {
               "src": "travel-ribadesella-analog-02.jpg",
-              "alt": "Photo from Ribadesella",
+              "alt": "Film photo of friends watching the sunset by the sea in Ribadesella, Asturias",
+              "alt_es": "Foto analógica de amigos viendo el atardecer junto al mar en Ribadesella, Asturias",
               "analog": true,
               "w": 2200,
               "h": 1371
             },
             {
               "src": "travel-ribadesella-analog-03.jpg",
-              "alt": "Photo from Ribadesella",
+              "alt": "Film photo of thin clouds in the sunset sky over Ribadesella, Asturias",
+              "alt_es": "Foto analógica de nubes finas en el cielo del atardecer sobre Ribadesella, Asturias",
               "analog": true,
               "w": 2200,
               "h": 1459
             },
             {
               "src": "travel-ribadesella-analog-04.jpg",
-              "alt": "Photo from Ribadesella",
+              "alt": "Film photo of three people standing in a street at dusk in Ribadesella, Asturias",
+              "alt_es": "Foto analógica de tres personas de pie en una calle al anochecer en Ribadesella, Asturias",
               "analog": true,
               "w": 1445,
               "h": 2200
             },
             {
               "src": "travel-ribadesella-analog-05.jpg",
-              "alt": "Photo from Ribadesella",
+              "alt": "Half-exposed film frame of a churros stand at dusk in Ribadesella, Asturias",
+              "alt_es": "Fotograma analógico a medio exponer de una churrería al anochecer en Ribadesella, Asturias",
               "analog": true,
               "w": 2200,
               "h": 1459
             },
             {
               "src": "travel-ribadesella-analog-06.jpg",
-              "alt": "Photo from Ribadesella",
+              "alt": "Film photo of a smiling young man standing by a white wall in Ribadesella, Asturias",
+              "alt_es": "Foto analógica de un joven sonriendo junto a un muro blanco en Ribadesella, Asturias",
               "analog": true,
               "w": 2200,
               "h": 1459
             },
             {
               "src": "travel-ribadesella-analog-07.jpg",
-              "alt": "Photo from Ribadesella",
+              "alt": "Film photo of a crowd in silhouette against a red sunset in Ribadesella, Asturias",
+              "alt_es": "Foto analógica de siluetas de gente contra un atardecer rojo en Ribadesella, Asturias",
               "analog": true,
               "w": 2200,
               "h": 1459
@@ -877,37 +1000,43 @@
           "photos": [
             {
               "src": "travel-tangier-portada.jpg",
-              "alt": "Photo from Tangier",
+              "alt": "Cat resting among drums and rugs in a craft shop in Tangier, Morocco",
+              "alt_es": "Gato descansando entre tambores y alfombras en una tienda de artesanías en Tánger, Marruecos",
               "w": 2200,
               "h": 1477
             },
             {
               "src": "travel-tangier-01.jpg",
-              "alt": "Photo from Tangier",
+              "alt": "Moroccan flag on a small truck in a narrow market street in Tangier, Morocco",
+              "alt_es": "Bandera de Marruecos sobre una camioneta en una calle estrecha del mercado de Tánger",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-tangier-02.jpg",
-              "alt": "Photo from Tangier",
+              "alt": "Cat curled up asleep on red woven rugs in Tangier, Morocco",
+              "alt_es": "Gato dormido hecho un ovillo sobre alfombras rojas tejidas en Tánger, Marruecos",
               "w": 2200,
               "h": 1612
             },
             {
               "src": "travel-tangier-03.jpg",
-              "alt": "Photo from Tangier",
+              "alt": "Moroccan flag and street lamps between old buildings in Tangier, Morocco",
+              "alt_es": "Bandera de Marruecos y faroles entre edificios antiguos en Tánger, Marruecos",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-tangier-04.jpg",
-              "alt": "Photo from Tangier",
+              "alt": "Silhouettes of friends on a terrace over the sea at sunset in Tangier, Morocco",
+              "alt_es": "Siluetas de amigos en una terraza sobre el mar al atardecer en Tánger, Marruecos",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-tangier-05.jpg",
-              "alt": "Photo from Tangier",
+              "alt": "Orange cat lying in the sun beside a wooden stool in Tangier, Morocco",
+              "alt_es": "Gato naranja acostado al sol junto a un banco de madera en Tánger, Marruecos",
               "w": 2200,
               "h": 1466
             }
@@ -918,55 +1047,64 @@
           "photos": [
             {
               "src": "travel-thailand-portada.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Wat Arun temple glowing at the end of a street full of signs in Bangkok, Thailand",
+              "alt_es": "Templo Wat Arun iluminado al final de una calle llena de letreros en Bangkok, Tailandia",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-thailand-01.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Giant golden reclining Buddha inside a temple in Bangkok, Thailand",
+              "alt_es": "Enorme Buda reclinado dorado dentro de un templo en Bangkok, Tailandia",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-thailand-02.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Black and white photo of a crowd holding framed portraits on a street in Thailand",
+              "alt_es": "Foto en blanco y negro de una multitud con retratos enmarcados en una calle de Tailandia",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-thailand-03.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Motion blur of two Muay Thai fighters in the ring in Thailand",
+              "alt_es": "Dos peleadores de muay thai en movimiento sobre el ring en Tailandia",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-thailand-04.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Ornate white temple with guardian statues, Wat Rong Khun, Chiang Rai, Thailand",
+              "alt_es": "Templo blanco ornamentado con estatuas guardianas, Wat Rong Khun, Chiang Rai, Tailandia",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-thailand-05.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Golden temple spires against a violet sky in Thailand",
+              "alt_es": "Agujas doradas de un templo contra un cielo violeta en Tailandia",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-thailand-06.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Portrait of a smiling woman wearing brass neck rings in front of woven scarves, Thailand",
+              "alt_es": "Retrato de una mujer sonriente con aros de latón en el cuello frente a telas tejidas, Tailandia",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "travel-thailand-07.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Temple towers and tiled roofs in warm light in Bangkok, Thailand",
+              "alt_es": "Torres y techos de tejas de un templo con luz cálida en Bangkok, Tailandia",
               "w": 2200,
               "h": 1459
             },
             {
               "src": "travel-thailand-08.jpg",
-              "alt": "Photo from Thailand",
+              "alt": "Two people walking along a long white palace wall in evening light, Bangkok, Thailand",
+              "alt_es": "Dos personas caminando junto a un largo muro blanco de palacio con luz de tarde, Bangkok, Tailandia",
               "w": 2200,
               "h": 1459
             }
@@ -982,85 +1120,99 @@
           "photos": [
             {
               "src": "other-muara-portada.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Friends sharing dishes and red wine by candlelight at Muara restaurant",
+              "alt_es": "Amigos compartiendo platos y vino tinto con luz tenue en el restaurante Muara",
               "w": 2200,
               "h": 1238
             },
             {
               "src": "other-muara-01.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Hands passing plates of grilled skewers across a table at Muara restaurant",
+              "alt_es": "Manos pasando platos de brochetas a la parrilla en una mesa del restaurante Muara",
               "w": 2200,
               "h": 1238
             },
             {
               "src": "other-muara-02.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Guests talking by the bar at Muara restaurant, event photography",
+              "alt_es": "Invitados conversando junto a la barra del restaurante Muara, fotografía de eventos",
               "w": 2200,
               "h": 1238
             },
             {
               "src": "other-muara-03.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Waiter carrying a bottle of red wine on a tray at Muara restaurant",
+              "alt_es": "Mesero llevando una botella de vino tinto en una charola en el restaurante Muara",
               "w": 1237,
               "h": 2200
             },
             {
               "src": "other-muara-04.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Black and white close-up of skewers cooking on a grill at Muara restaurant",
+              "alt_es": "Primer plano en blanco y negro de brochetas en la parrilla del restaurante Muara",
               "w": 1175,
               "h": 2200
             },
             {
               "src": "other-muara-05.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Full dining room with warm light at Muara restaurant",
+              "alt_es": "Comedor lleno con luz cálida en el restaurante Muara",
               "w": 2200,
               "h": 1238
             },
             {
               "src": "other-muara-06.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Red wine being poured at the bar of Muara restaurant",
+              "alt_es": "Vino tinto servido en la barra del restaurante Muara",
               "w": 2200,
               "h": 1238
             },
             {
               "src": "other-muara-07.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Hands sharing food around a table at Muara restaurant",
+              "alt_es": "Manos compartiendo comida alrededor de una mesa en el restaurante Muara",
               "w": 2200,
               "h": 1238
             },
             {
               "src": "other-muara-08.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Black and white photo of three cooks working in the kitchen of Muara restaurant",
+              "alt_es": "Foto en blanco y negro de tres personas cocinando en la cocina del restaurante Muara",
               "w": 2200,
               "h": 1238
             },
             {
               "src": "other-muara-09.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Warm interior of Muara restaurant with a wooden ceiling and guests at the tables",
+              "alt_es": "Interior cálido del restaurante Muara con techo de madera e invitados en las mesas",
               "w": 1135,
               "h": 2200
             },
             {
               "src": "other-muara-10.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Friends laughing together at dinner at Muara restaurant",
+              "alt_es": "Amigos riendo durante una cena en el restaurante Muara",
               "w": 2200,
               "h": 1238
             },
             {
               "src": "other-muara-11.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Black and white photo of a cook stirring a pan in the kitchen of Muara restaurant",
+              "alt_es": "Foto en blanco y negro de una persona cocinando con un sartén en la cocina del restaurante Muara",
               "w": 1238,
               "h": 2200
             },
             {
               "src": "other-muara-12.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Bartender working under curved wooden shelves at Muara restaurant",
+              "alt_es": "Persona trabajando en la barra bajo repisas curvas de madera en el restaurante Muara",
               "w": 1238,
               "h": 2200
             },
             {
               "src": "other-muara-13.jpg",
-              "alt": "Photo from Muara",
+              "alt": "Guests clapping and celebrating around a table at Muara restaurant",
+              "alt_es": "Invitados aplaudiendo y celebrando alrededor de una mesa en el restaurante Muara",
               "w": 2200,
               "h": 1238
             }
@@ -1071,37 +1223,43 @@
           "photos": [
             {
               "src": "other-ie-casa-concert-portada.jpg",
-              "alt": "Photo from IE Casa Concert",
+              "alt": "Singer in silhouette on stage under red light at the IE Casa concert",
+              "alt_es": "Cantante a contraluz en el escenario con luz roja en el concierto de IE Casa",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "other-ie-casa-concert-01.jpg",
-              "alt": "Photo from IE Casa Concert",
+              "alt": "Singer performing into a microphone in red light at the IE Casa concert",
+              "alt_es": "Cantante frente al micrófono con luz roja en el concierto de IE Casa",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "other-ie-casa-concert-02.jpg",
-              "alt": "Photo from IE Casa Concert",
+              "alt": "Crowd with raised hands under purple lights at the IE Casa concert",
+              "alt_es": "Público con las manos en alto bajo luces moradas en el concierto de IE Casa",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "other-ie-casa-concert-03.jpg",
-              "alt": "Photo from IE Casa Concert",
+              "alt": "Smiling singer holding a microphone at the IE Casa concert",
+              "alt_es": "Cantante sonriendo con un micrófono en la mano en el concierto de IE Casa",
               "w": 1466,
               "h": 2200
             },
             {
               "src": "other-ie-casa-concert-04.jpg",
-              "alt": "Photo from IE Casa Concert",
+              "alt": "Band playing to a full room in red light at the IE Casa concert",
+              "alt_es": "Banda tocando ante una sala llena con luz roja en el concierto de IE Casa",
               "w": 2200,
               "h": 1466
             },
             {
               "src": "other-ie-casa-concert-05.jpg",
-              "alt": "Photo from IE Casa Concert",
+              "alt": "Singers in motion blur during a live performance at the IE Casa concert",
+              "alt_es": "Cantantes en movimiento durante una actuación en vivo en el concierto de IE Casa",
               "w": 2200,
               "h": 1466
             }
