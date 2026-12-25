@@ -1168,7 +1168,7 @@ form.contact-form { display: grid; gap: 22px; }
 .photo-list > [aria-current="true"]::before { opacity: 1; transform: none; transition: transform 0.5s ease; }
 
 /* every photo keeps its own shape and each row fills the width */
-.photo-rows { --gap: 8px; display: grid; gap: var(--gap); }
+.photo-rows { --gap: 28px; display: grid; gap: var(--gap); } /* Overview: the best photos, with more air */
 .photo-rows.is-series { --gap: 14px; }
 .photo-row { display: flex; align-items: flex-start; gap: var(--gap); }
 .photo-page .photo {
@@ -1231,7 +1231,7 @@ form.contact-form { display: grid; gap: 22px; }
   .photo-page { grid-template-columns: 172px minmax(0, 1fr); gap: 18px; }
   .photo-page .photo-head { font-size: 14px; }
   .photo-page .photo-item { font-size: 12.5px; }
-  .photo-rows { --gap: 6px; }
+  .photo-rows { --gap: 18px; }
   .photo-rows.is-series { --gap: 9px; }
   .photo-stage { height: auto; min-height: 0; }
 }
@@ -1274,7 +1274,7 @@ form.contact-form { display: grid; gap: 22px; }
   }
   .photo-page .photo-head { padding-block: 9px; }
   .photo-page .photo-item { padding-block: 9px; font-size: 15px; }
-  .photo-rows,
+  .photo-rows { --gap: 28px; }
   .photo-rows.is-series { --gap: 16px; }
   /* a white frame around every photo */
   .photo-view { padding-top: 16px; }
