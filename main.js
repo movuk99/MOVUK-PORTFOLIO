@@ -82,6 +82,8 @@ function renderPhotoIndex(page, data) {
 
   const bySrc = {};
   const views = { Overview: [] };
+  // slideshow photos with a size can be in the Overview without being in a series
+  data.hero.forEach(p => { if (p.w) bySrc[p.src] = { ...p, series: '', ar: p.w / p.h }; });
   data.categories.forEach(cat => {
     const all = [];
     cat.folders.forEach(f => {
@@ -150,7 +152,7 @@ function renderPhotoIndex(page, data) {
       </div>
       <div class="photo-bar">
         <span>${open + 1} <span class="tr">of</span> ${all.length}</span>
-        <span><span class="tr">${p.series}</span>${p.analog ? ' · <span class="tr">Analog picture</span>' : ''}</span>
+        <span${p.series ? '' : ' hidden'}><span class="tr">${p.series}</span>${p.analog ? ' · <span class="tr">Analog picture</span>' : ''}</span>
         <button type="button" class="tr" data-close>All photos</button>
       </div>`;
     new Image().src = all[(open + 1) % all.length].src; // have the next one ready

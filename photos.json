@@ -37,7 +37,9 @@
     },
     {
       "src": "hero-13.jpg",
-      "alt": "Sunset over a rocky volcanic crater with lens flare"
+      "alt": "Sunset over a rocky volcanic crater with lens flare",
+      "w": 1818,
+      "h": 1228
     },
     {
       "src": "hero-14.jpg",
@@ -46,7 +48,9 @@
     {
       "src": "hero-15.jpg",
       "alt": "Black and white view of a cable car line over a mountain valley with sun rays",
-      "bw": true
+      "bw": true,
+      "w": 2000,
+      "h": 1336
     },
     {
       "src": "hero-16.jpg",
@@ -61,75 +65,28 @@
   "overview": [
     [
       "outdoor-yosemite-portada.jpg",
-      "outdoor-toubkal-07.jpg",
-      "travel-faro-02.jpg"
+      "outdoor-ngoro-ngoro-portada.jpg"
     ],
     [
-      "outdoor-ngoro-ngoro-01.jpg",
-      "outdoor-kilimanjaro-analog-04.jpg"
-    ],
-    [
-      "travel-philippines-03.jpg",
-      "outdoor-toubkal-10.jpg",
-      "other-muara-04.jpg",
-      "travel-china-portada.jpg"
-    ],
-    [
-      "outdoor-toubkal-12.jpg",
-      "travel-faro-01.jpg",
-      "outdoor-tenerife-05.jpg"
-    ],
-    [
-      "travel-thailand-03.jpg",
-      "other-ie-casa-concert-01.jpg",
-      "travel-tangier-02.jpg"
-    ],
-    [
-      "outdoor-toubkal-05.jpg",
-      "travel-cascais-analog-03.jpg"
-    ],
-    [
-      "outdoor-tenerife-06.jpg",
-      "other-muara-11.jpg",
-      "outdoor-toubkal-06.jpg",
-      "outdoor-gredos-02.jpg"
-    ],
-    [
-      "outdoor-ngoro-ngoro-07.jpg",
-      "travel-china-02.jpg",
-      "travel-thailand-01.jpg"
-    ],
-    [
-      "travel-philippines-05.jpg",
+      "travel-thailand-portada.jpg",
       "travel-ribadesella-portada.jpg"
     ],
     [
-      "other-muara-10.jpg",
-      "travel-ribadesella-analog-04.jpg",
+      "outdoor-ie-surf-club-galicia-portada.jpg",
+      "travel-china-portada.jpg",
+      "hero-15.jpg"
+    ],
+    [
+      "hero-13.jpg",
+      "outdoor-gredos-portada.jpg"
+    ],
+    [
+      "outdoor-kilimanjaro-analog-01.jpg",
       "outdoor-toubkal-portada.jpg"
     ],
     [
-      "outdoor-ie-surf-club-galicia-04.jpg",
-      "outdoor-ie-surf-club-galicia-portada.jpg"
-    ],
-    [
-      "outdoor-kilimanjaro-analog-03.jpg",
-      "outdoor-yosemite-02.jpg",
-      "travel-philippines-portada.jpg"
-    ],
-    [
-      "travel-philippines-04.jpg",
-      "outdoor-ngoro-ngoro-05.jpg"
-    ],
-    [
-      "travel-tangier-05.jpg",
-      "other-muara-03.jpg",
-      "travel-thailand-02.jpg"
-    ],
-    [
-      "travel-cascais-analog-02.jpg",
-      "outdoor-toubkal-11.jpg",
-      "other-ie-casa-concert-portada.jpg"
+      "travel-thailand-04.jpg",
+      "travel-philippines-01.jpg"
     ]
   ],
   "categories": [
