@@ -131,7 +131,9 @@ def head(page, lang):
     title, desc = (esc(x) for x in text[lang == 'es'])
     url = address(page, lang)
     block = json.dumps(data(page, lang), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    return f'''<title>{title}</title>
+    # people see the site in English until they choose, so the Spanish pages also carry the English title
+    english = f' data-en="{esc(text[0][0])}"' if lang == 'es' else ''
+    return f'''<title{english}>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="author" content="Matías Marcín (MOVUK)">
 <meta name="robots" content="max-image-preview:large">
@@ -188,7 +190,7 @@ def main():
         source = read(page)
         for lang in ('en', 'es'):
             t = source
-            if page in H1: t = re.sub(r'(<h1 class="sr-only"[^>]*>).*?(</h1>)', lambda m: m[1] + H1[page][lang == 'es'] + m[2], t)
+            if page in H1: t = re.sub(r'(<h1 class="sr-only"[^>]*>).*?(</h1>)', lambda m: (m[1] if lang == 'en' else f'<h1 class="sr-only" data-en="{esc(H1[page][0])}">') + H1[page][lang == 'es'] + m[2], t)
             if lang == 'es': t = to_spanish(page, t)
             t = fill(t, 'seo', '\n' + head(page, lang) + '\n')
             inner = static(page, lang)

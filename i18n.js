@@ -281,10 +281,14 @@
   function save(lang) {
     try { sessionStorage.setItem(KEY, lang); } catch (e) { /* private mode: just don't remember */ }
   }
-  // The Spanish pages (es.html, es-*.html) open in Spanish, unless another language was chosen.
-  const pageLang = T[document.documentElement.lang] ? document.documentElement.lang : 'en';
-  if (pageLang !== 'en' && !saved()) save(pageLang);
-  let lang = saved() === 'en' || T[saved()] ? saved() : pageLang;
+  // The Spanish pages (es.html, es-*.html) are in Spanish for search engines and AI
+  // assistants that read the HTML; people see them in English too, until they choose.
+  let lang = T[saved()] ? saved() : 'en';
+
+  // the tab title and the hidden heading of those pages (data-en holds the English one)
+  const own = document.documentElement.lang;
+  const fixed = own === 'en' ? [] : [...document.querySelectorAll('title[data-en], h1.sr-only[data-en]')]
+    .map(el => [el, el.textContent]);
 
   // translate one English text; "… Role: …" descriptions are translated in two parts
   function tr(en) {
@@ -296,6 +300,7 @@
     return en;
   }
   window.movukT = tr;
+  window.movukApply = apply;
 
   function apply() {
     document.querySelectorAll(TARGETS).forEach(el => {
@@ -306,6 +311,7 @@
       const text = tr(el.dataset.en);
       if (el.textContent !== text) el.textContent = text;
     });
+    fixed.forEach(([el, text]) => { el.textContent = lang === own ? text : el.dataset.en; });
     document.documentElement.lang = lang;
   }
 

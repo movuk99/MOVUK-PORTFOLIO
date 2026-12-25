@@ -46,22 +46,27 @@ function initWorksMenu() {
   });
 }
 
-// ---- page links: let the grow + underline motion play before leaving ----
+// ---- page links: the page fades out quickly before the next one fades in ----
 function initLinkMotion() {
-  const PRESS_MS = 280; // a touch longer than the 0.25s CSS transition
+  const FADE_MS = 120; // same as .is-leaving in style.css
+  const root = document.documentElement;
   const pageLinks = document.querySelectorAll('.nav-links a, .hero-links a');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  pageLinks.forEach(a => a.addEventListener('click', (e) => {
-    if (calm || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || calm || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target || a.origin !== location.origin || !/(\/|\.html)$/.test(a.pathname) || a.hash) return; // not a page of the site
     e.preventDefault();
-    if (document.querySelector('a.is-pressed')) return; // already leaving
+    if (root.classList.contains('is-leaving')) return; // already leaving
     a.classList.add('is-pressed');
-    setTimeout(() => { window.location.href = a.href; }, PRESS_MS);
-  }));
+    root.classList.add('is-leaving');
+    setTimeout(() => { window.location.href = a.href; }, FADE_MS);
+  });
 
   // coming back with the browser's back button: start clean
   window.addEventListener('pageshow', () => {
+    root.classList.remove('is-leaving');
     pageLinks.forEach(a => a.classList.remove('is-pressed'));
     const menu = document.querySelector('.nav-links');
     const toggle = document.querySelector('.nav-toggle');
@@ -516,6 +521,7 @@ function waitForImages() {
   // lazy photos far outside the screen have not started loading: don't wait for them
   const imgs = Array.from(document.images).filter(img => {
     const r = img.getBoundingClientRect();
+    if (inside && (img.closest('.slide:not(.is-active)') || img.closest('.photo'))) return false; // these fade in on their own
     return img.loading !== 'lazy' || (r.top < innerHeight && r.left < innerWidth);
   });
   return Promise.all(imgs.map(img => {
@@ -555,11 +561,48 @@ function wait(ms) {
 function hidePageLoader() {
   const loader = document.getElementById('page-loader');
   if (!loader) return;
+  try { sessionStorage.setItem('movuk-in', '1'); } catch (e) { /* private mode: the star shows on every page */ }
   loader.classList.add('is-hidden');
   setTimeout(() => loader.remove(), 600);
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+// opened from another page of the site (set in the <head> of every page)
+const inside = document.documentElement.classList.contains('is-inside');
+
+// photos.json, videos.json and places.json are kept for 10 minutes of the visit,
+// so the next page is drawn at once instead of asking for them again
+function getData(file) {
+  const key = `movuk-${file}`;
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(key));
+    if (kept && Date.now() - kept.at < 600000) return Promise.resolve(kept.data);
+  } catch (e) { /* not kept: ask for it */ }
+  return fetch(file).then(r => r.json()).then(data => {
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (e) { /* full or private: fine */ }
+    return data;
+  });
+}
+
+// bring the other pages and the first photos they show
+function warmUp() {
+  const pages = new Set([...document.querySelectorAll('.nav-links a, .nav-mark')].map(a => a.pathname));
+  pages.delete(location.pathname);
+  const light = navigator.connection && navigator.connection.saveData;
+  const image = src => new Promise(done => {
+    const img = new Image();
+    img.onload = img.onerror = done;
+    img.src = src;
+  });
+  return Promise.all([
+    ...[...pages].map(p => fetch(p).then(r => r.text())),
+    getData('places.json'),
+    getData('photos.json').then(d => light ? null : Promise.all(
+      d.overview.flatMap(row => row.map(src => (row.length > 1 ? 'small-' : '') + src)).slice(0, 6).map(image))),
+    getData('videos.json').then(v => light ? null : Promise.all(v.slice(0, 3).map(videoThumb).concat('works-hero-poster.jpg', 'about-portrait-02.jpg').map(image))),
+  ]).catch(() => {});
+}
+
+async function start() {
   initNav();
   initWorksMenu(); // before the link motion, so a tap on Works can stay on the page
   initLinkMotion();
@@ -571,8 +614,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const heroSlider = document.querySelector('[data-slider="hero"]');
   if (heroSlider) {
     tasks.push(
-      fetch('photos.json')
-        .then(r => r.json())
+      getData('photos.json')
         .then(data => initSlider(heroSlider, orderHero(data.hero)))
     );
   }
@@ -581,8 +623,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const photoPage = document.querySelector('[data-works="photography"]');
   if (photoPage) {
     tasks.push(
-      fetch('photos.json')
-        .then(r => r.json())
+      getData('photos.json')
         .then(data => renderPhotoIndex(photoPage, data))
     );
   }
@@ -591,8 +632,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const worksVideos = document.querySelector('[data-works="videography"]');
   if (worksVideos) {
     tasks.push(
-      fetch('videos.json')
-        .then(r => r.json())
+      getData('videos.json')
         .then(videos => renderFilmRail(worksVideos, videos))
     );
   }
@@ -601,8 +641,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const filmPage = document.querySelector('[data-film]');
   if (filmPage) {
     tasks.push(
-      fetch('videos.json')
-        .then(r => r.json())
+      getData('videos.json')
         .then(videos => renderFilmPage(filmPage, videos))
     );
   }
@@ -611,20 +650,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   const placesGrid = document.querySelector('[data-places]');
   if (placesGrid) {
     tasks.push(
-      fetch('places.json')
-        .then(r => r.json())
+      getData('places.json')
         .then(places => renderPlaces(placesGrid, places))
     );
   }
 
-  // Wait for all dynamic content to render, then for every image (static +
-  // dynamic) and web fonts to finish, with a safety timeout so a slow
-  // network never leaves the loader stuck forever.
-  const readyPromise = Promise.all(tasks)
-    .then(() => Promise.all([waitForImages(), waitForVideos()]))
-    .then(() => (document.fonts && document.fonts.ready ? document.fonts.ready : null))
-    .then(() => wait(350)); // small floor so the loader never just flashes
+  // one part that fails never leaves the page hidden
+  const drawn = Promise.all(tasks.map(t => t.catch(() => {}))).then(() => { if (window.movukApply) window.movukApply(); });
+  const onScreen = () => Promise.all([waitForImages(), waitForVideos(), document.fonts && document.fonts.ready]);
 
-  await Promise.race([readyPromise, wait(8000)]);
+  if (inside) {
+    // from another page of the site: show it as soon as the first screen is there
+    const loader = document.getElementById('page-loader');
+    if (loader) loader.remove();
+    await Promise.race([drawn, wait(8000)]);
+    await Promise.race([onScreen(), wait(400)]);
+    document.documentElement.classList.add('is-ready');
+    return;
+  }
+
+  // arriving: the star stays until this page is complete (8 s at most) and the
+  // other pages are on their way, so moving between them is quick
+  await Promise.race([drawn.then(onScreen).then(() => wait(350)), wait(8000)]);
+  await Promise.race([warmUp(), wait(1500)]);
   hidePageLoader();
-});
+}
+
+start();

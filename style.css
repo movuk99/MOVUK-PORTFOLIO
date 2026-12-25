@@ -65,7 +65,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* ============================================================
    Page loader
    ============================================================ */
-body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
+html:not(.is-inside) body:has(#page-loader:not(.is-hidden)) { overflow: hidden; }
+
+/* inside the site there is no star: the page fades out, the next one fades in, the nav stays still */
+.is-inside .page-loader { display: none; }
+main, .works-hero, .site-footer { transition: opacity 0.25s ease; }
+.is-inside:not(.is-ready) :is(main, .works-hero, .site-footer) { opacity: 0; }
+.is-leaving :is(main, .works-hero, .site-footer) { opacity: 0; transition-duration: 0.12s; }
 
 .page-loader {
   position: fixed;

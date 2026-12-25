@@ -25,7 +25,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=34">
+<!-- the star shows only on arrival: pages opened from inside the site skip it -->
+<script>try{if(sessionStorage.getItem('movuk-in')&&(performance.getEntriesByType('navigation')[0].type!=='navigate'||document.referrer.indexOf(location.origin+'/')===0))document.documentElement.classList.add('is-inside')}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=35">
+<script src="i18n.js?v=33" defer blocking="render"></script>
+<script src="main.js?v=24" defer blocking="render"></script>
 </head>
 <body>
 <div id="page-loader" class="page-loader" aria-hidden="true">
@@ -123,8 +127,6 @@
   <p class="footer-legal">© MOVUK. All rights reserved.</p>
 </footer>
 
-<script src="main.js?v=23"></script>
-<script src="i18n.js?v=32"></script>
 <script>
   const form = document.querySelector('.contact-form');
   const note = document.getElementById('formNote');
