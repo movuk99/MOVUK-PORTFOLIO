@@ -44,6 +44,7 @@
       // works
       'Photography': 'Fotografía',
       'Outdoor Photography': 'Fotografía al aire libre',
+      'Outdoors Club Through The Years': 'Outdoors Club a través de los años',
       'Travel & Culture': 'Viajes y cultura',
       'Others': 'Otros',
       'Video': 'Video',
@@ -129,6 +130,7 @@
       "Something went wrong. Please try again.": "Algo deu errado. Tente novamente.",
       'Photography': 'Fotografia',
       'Outdoor Photography': 'Fotografia ao ar livre',
+      'Outdoors Club Through The Years': 'Outdoors Club ao longo dos anos',
       'Travel & Culture': 'Viagens e cultura',
       'Others': 'Outros',
       'Video': 'Vídeo',
@@ -211,6 +213,7 @@
       "Something went wrong. Please try again.": "Une erreur s'est produite. Veuillez réessayer.",
       'Photography': 'Photographie',
       'Outdoor Photography': 'Photographie en plein air',
+      'Outdoors Club Through The Years': 'L\'Outdoors Club au fil des ans',
       'Travel & Culture': 'Voyages et culture',
       'Others': 'Autres',
       'Video': 'Vidéo',
