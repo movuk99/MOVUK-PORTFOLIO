@@ -80,7 +80,7 @@
     ],
     [
       "hero-15.jpg",
-      "outdoor-gredos-portada.jpg"
+      "outdoors-club-11.jpg"
     ],
     [
       "outdoor-kilimanjaro-analog-01.jpg",
@@ -95,71 +95,6 @@
     {
       "name": "Outdoor Photography",
       "folders": [
-        {
-          "title": "Gredos",
-          "photos": [
-            {
-              "src": "outdoor-gredos-portada.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-01.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-02.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-03.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-04.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-05.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-06.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-07.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-08.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            },
-            {
-              "src": "outdoor-gredos-09.jpg",
-              "alt": "Photo from Gredos",
-              "w": 2200,
-              "h": 1466
-            }
-          ]
-        },
         {
           "title": "IE Surf Club Galicia",
           "rows": [
